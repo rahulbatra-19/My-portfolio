@@ -31,7 +31,9 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <NavBar />
-        <main className="flex-1 pt-20">{children}</main>
+        <div className="mx-auto max-w-[1280px] px-4 lg:pt-8 pt-2 mt-20">
+          {children}
+        </div>
         <Footer />
       </body>
     </html>
