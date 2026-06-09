@@ -9,17 +9,17 @@ import {
   staggerChildren,
 } from "@/components/Animation/CardAnimations";
 import { useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 const NavBar = () => {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
-
+  const pathname = usePathname();
   const navItems = [
     { path: "/", label: "Home" },
     { path: "/about", label: "About" },
-    { path: "/projects", label: "Projects" },
-    { path: "/blogs", label: "Blogs" },
+    { path: "/products", label: "Products" },
     { path: "/contact", label: "Contact" },
   ];
   const [scrolled, setScrolled] = useState(false);
@@ -53,7 +53,7 @@ const NavBar = () => {
         {/* Desktop Nav */}
         <nav className="lg:flex hidden gap-8 text-dark items-center">
           {navItems.map(({ path, label }) => {
-            const isActive = location.pathname === path;
+            const isActive = pathname === path;
             return (
               <Link href={path} key={path} className="relative block">
                 <div
@@ -141,7 +141,7 @@ const NavBar = () => {
                   animate="show"
                 >
                   {navItems.map(({ path, label }) => {
-                    const isActive = location.pathname === path;
+                    const isActive = pathname === path;
                     return (
                       <motion.div key={path} variants={fadeInItem}>
                         <Link

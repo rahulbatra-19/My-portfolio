@@ -1,5 +1,11 @@
 import type { IconType } from "react-icons";
-import { TbBrandGithub, TbBrandLinkedin, TbBrandX } from "react-icons/tb";
+import {
+  TbBrandGithub,
+  TbBrandLinkedin,
+  TbBrandX,
+  TbBrandLeetcode,
+  TbBrandYoutube,
+} from "react-icons/tb";
 
 type SocialLink = {
   icon: IconType;
@@ -12,8 +18,16 @@ const socialLinks: SocialLink[] = [
     link: "https://github.com/rahulbatra-19",
   },
   {
+    icon: TbBrandLeetcode,
+    link: "https://leetcode.com/u/rahul_batra/",
+  },
+  {
     icon: TbBrandLinkedin,
-    link: "https://linkedin.com/in/yashkumarsaini",
+    link: "https://www.linkedin.com/in/rahul-batra-739ba6203/",
+  },
+  {
+    icon: TbBrandYoutube,
+    link: "https://www.youtube.com/@SheetSyncers",
   },
   {
     icon: TbBrandX,

@@ -1,5 +1,11 @@
 "use client";
-import { TbDownload, TbPointFilled } from "react-icons/tb";
+import {
+  TbCopy,
+  TbCopyCheckFilled,
+  TbDownload,
+  TbMail,
+  TbPointFilled,
+} from "react-icons/tb";
 import { motion } from "framer-motion";
 import socialLinks from "../constants/socialConsts";
 import AnimatedButton from "@/components/UI/AnimatedButton";
@@ -15,6 +21,7 @@ import { projects } from "@/constants/projectsList";
 import ProjectCardHome from "@/components/ProjectCardHome";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 const MotionCard = ({
   children,
@@ -40,6 +47,14 @@ const SectionHeading = ({ title }: { title: string }) => (
 
 const Home = () => {
   const router = useRouter();
+  const [isCopied, setIsCopied] = useState(false);
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText("rahul.dev.6.5.01@gmail.com");
+    setIsCopied(true);
+    setTimeout(() => {
+      setIsCopied(false);
+    }, 2000);
+  };
   return (
     <div className="grid xl:grid-cols-3 lg:grid-cols-2 md:grid-cols-2 grid-cols-1 gap-4">
       {/* Profile Card */}
@@ -49,8 +64,6 @@ const Home = () => {
             src={mypicture}
             alt="Rahul Batra"
             className="w-full h-full object-cover"
-            width={100}
-            height={100}
           />
         </div>
         <div className="my-4">
@@ -61,22 +74,36 @@ const Home = () => {
             variants={fadeInUp}
             className="text-sec text-base font-light leading-5 mt-1"
           >
-            Passionate Full Stack Developer & Product Designer with 2 years of
-            experience, delivering innovative solutions.
+            Full Stack Engineer with 2.5+ years of experience building SaaS
+            products, integrations, and mobile applications.
           </motion.p>
         </div>
-        <button
-          className="px-8 py-3 bg-primary text-light rounded-lg cursor-pointer mb-4 flex justify-center items-center gap-2"
-          onClick={() =>
-            window.open(
-              "https://drive.google.com/file/d/1AvYBkypp6vja9ohgmGwFKfseZKNleTZj/view?usp=sharing",
-              "_blank",
-            )
-          }
-        >
-          Download CV
-          <TbDownload className="text-xl" />
-        </button>
+        <div className="flex gap-2 w-full">
+          <button
+            className="px-4 py-3 bg-primary text-light rounded-lg cursor-pointer mb-4 flex justify-center items-center gap-2"
+            onClick={() =>
+              window.open(
+                "https://drive.google.com/file/d/1AvYBkypp6vja9ohgmGwFKfseZKNleTZj/view?usp=sharing",
+                "_blank",
+              )
+            }
+          >
+            Download CV
+            <TbDownload className="text-xl" />
+          </button>
+          <button
+            className="px-4 py-3 bg-white text-dark rounded-lg cursor-pointer mb-4 flex justify-center items-center gap-2 border border-dark flex-1"
+            onClick={handleCopyEmail}
+          >
+            {isCopied ? "Copied" : "Copy Email"}
+            {isCopied ? (
+              <TbCopyCheckFilled className="text-xl" />
+            ) : (
+              <TbCopy className="text-xl" />
+            )}
+          </button>
+        </div>
+
         <div className="flex gap-2 mt-2">
           {socialLinks.map(({ link, icon: Icon }) => (
             <motion.a
@@ -114,7 +141,14 @@ const Home = () => {
                   {exp.company}{" "}
                   <span className="text-sm text-sec">/ {exp.duration}</span>
                 </div>
-                <p className="mt-2 text-sec text-sm font-light">{exp.desc}</p>
+                {/* <p className="mt-2 text-sec text-sm font-light">{exp.desc}</p> */}
+                <ul className="mt-2 text-sec text-sm font-light">
+                  {exp.highlights.map((highlight) => (
+                    <li key={highlight} className="list-disc list-inside">
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </motion.div>
           ))}

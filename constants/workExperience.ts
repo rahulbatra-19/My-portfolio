@@ -1,7 +1,7 @@
 export const workExperience = [
   {
     company: "Bolosign",
-    role: "Full-Stack Developer",
+    role: "Software Engineer (Full Stack)",
     duration: "Dec 2023 – Present",
     location: "Remote",
     responsibilities: [
@@ -11,7 +11,12 @@ export const workExperience = [
       "Optimized dashboard performance and load times through server-side rendering",
       "Integrated third-party platforms (Airtable, Monday.com) to sync user activity and automate business tasks.",
     ],
-    desc: "Building scalable eSignature workflows using React JS, Node.js, and MongoDB.",
+    desc: "Contributed to products serving 400K+ users and scaling from $120K ARR to $1M+ ARR.Engineered and maintained the eSignature document workflow, including signer roles, sequencing, and multi-party signing.Built backend logic for signature request creation, tracking, and status updates using Node.js and MongoDB.",
+    highlights: [
+      "Delivered 100+ features and integrations for a SaaS platform, helping scale from 50K to 400K+ users and from $120K ARR to $1M+ ARR.",
+      "Built CRM integrations (HubSpot, Pipedrive, GoHighLevel, Zoho, etc.), enabling enterprise workflows and helping attract higher-value customers.",
+      "Developed a React Native (Expo) mobile application from scratch, contributing to 50K+ downloads across iOS and Android.",
+    ],
     techStack: [
       "React",
       "Next.js",
@@ -23,40 +28,28 @@ export const workExperience = [
       "AWS Lambda",
     ],
   },
-  {
-    company: "Hybrowlabs Technologies",
-    role: "Frontend Developer Intern",
-    duration: "Feb 2023 – Jul 2023",
-    location: "Remote",
-    responsibilities: [
-      "Constructed and optimized 2+ interactive, responsive web applications using React and Tailwind CSS.",
-      "Resolved UI/UX issues and implemented enhancements across 3+ existing client projects.",
-      "Wrote and maintained 20+ frontend test cases using Playwright to ensure cross-browser compatibility and stable performance.",
-      "Collaborated with backend developers and designers to improve app functionality and user experience.",
-    ],
-    desc: "Worked on building and testing modern, responsive frontend applications using React.",
-    techStack: [
-      "React",
-      "Next.js",
-      "JavaScript",
-      "Playwright",
-      "Angular",
-      "HTML",
-      "CSS",
-      "Git",
-    ],
-  },
-  {
-    company: "M&L Consulting Pvt. Ltd.",
-    role: "Web Developer Intern",
-    duration: "Apr 2021 – May 2021",
-    location: "Remote",
-    responsibilities: [
-      "Created and improved 3+ company websites with a focus on responsive design using HTML, CSS, and Bootstrap.",
-      "Integrated dynamic features such as sliders, form validation, and interactive UI components using JavaScript and jQuery.",
-      "Collaborated with senior developers to identify performance bottlenecks and optimize page load times.",
-    ],
-    desc: "Contributed to multiple client-facing websites by enhancing responsiveness and interactivity using frontend technologies.",
-    techStack: ["HTML", "CSS", "JavaScript", "Bootstrap", "jQuery"],
-  },
+  // {
+  //   company: "SheetSyncers",
+  //   role: "Founder & Developer",
+  //   duration: "Mar 2026 – Present",
+  //   location: "India, Delhi",
+  //   responsibilities: [
+  //     "Built and optimized a mobile application for syncing Google Sheets with Microsoft Excel using React Native and TypeScript.",
+  //     "Implemented a robust backend using Node.js and MongoDB to handle data synchronization and API requests.",
+  //     "Developed a user-friendly interface with React Native and TypeScript to ensure seamless syncing between Google Sheets and Microsoft Excel.",
+  //     "Built a scalable backend using Node.js and MongoDB to handle data synchronization and API requests.",
+  //     "Built a user-friendly interface with React Native and TypeScript to ensure seamless syncing between Google Sheets and Microsoft Excel.",
+  //   ],
+  //   desc: "Worked on building and testing modern, responsive frontend applications using React.",
+  //   techStack: [
+  //     "React",
+  //     "Next.js",
+  //     "JavaScript",
+  //     "Playwright",
+  //     "Angular",
+  //     "HTML",
+  //     "CSS",
+  //     "Git",
+  //   ],
+  // },
 ];
