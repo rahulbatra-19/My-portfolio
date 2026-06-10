@@ -30,17 +30,21 @@ const Contact = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSending(true);
-    const endpoint =
-      "https://script.google.com/macros/s/AKfycbxy5Ohyj5dXPmDlyw0KIb9ExjK2mDIK90Pvb4CTBXCZZEz7Z02I6dKKHft_FkamKBvtWQ/exec";
+    const endpoint = "/api/contact";
 
     try {
       const res = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formData),
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
       });
 
-      if (!res.ok) throw new Error("Failed to submit");
+      if (!res.ok) {
+        const errorData = await res.json();
+        throw new Error(errorData.error || "Failed to submit");
+      }
       setIsSubmitted(true);
       setFormData({ fullName: "", email: "", message: "" });
       setError("");
@@ -84,25 +88,43 @@ const Contact = () => {
           className="flex flex-col justify-start rounded-xl lg:bg-lite/50 bg-white lg:p-6 p-0"
           variants={containerVariant}
         >
-          <h2 className="text-3xl font-bold">Let&apos;s Connect</h2>
-
+          <h2 className="text-3xl font-bold">
+            Let&apos;s build Something Great Together
+          </h2>
           <motion.p
             className="text-sm lg:text-lg text-dark/90 font-light leading-[1.4] mt-4"
             variants={fadeInUp}
           >
-            Whether you&apos;re a fellow developer, a startup founder, or just
-            someone curious about what I build—Im glad you&apos;re here.
+            I&apos;m always interested in discussing new opportunities, SaaS
+            products, integrations, mobile applications, and interesting
+            engineering challenges.
           </motion.p>
           <motion.p
             className="text-sm lg:text-lg text-dark/90 leading-[1.4] font-light mt-2"
             variants={fadeInUp}
           >
-            I work across the stack—from building scalable frontends to
-            integrating clean backend APIs. I enjoy solving real problems with
-            elegant code and clear UX. If you think we can collaborate, or just
-            want to exchange ideas, feel free to reach out.
+            Whether you have a role, project, or just want to connect, feel free
+            to reach out.
           </motion.p>
-
+          <motion.p
+            className="text-sm lg:text-lg text-dark/90 leading-[1.4] font-light mt-2"
+            variants={fadeInUp}
+          >
+            If you&apos;re hiring, building something interesting, or simply
+            want to chat about technology, I&apos;d love to hear from you.
+          </motion.p>
+          <motion.p
+            className="text-sm lg:text-lg text-dark/80 leading-[1.4] font-light mt-2 flex flex-col gap-1"
+            variants={fadeInUp}
+          >
+            <span className="font-bold">Open to:</span>{" "}
+            <span className="font-bold">✓ Full Stack Engineering Roles</span>{" "}
+            <span className="font-bold">✓ SaaS & Product Development</span>{" "}
+            <span className="font-bold">✓ Mobile App Development</span>{" "}
+            <span className="font-bold">
+              ✓ Contract & Freelance Opportunities
+            </span>
+          </motion.p>
           <motion.div
             className="text-sm lg:text-lg text-dark  space-y-2 my-3"
             variants={fadeInUp}
@@ -117,10 +139,9 @@ const Contact = () => {
             </p>
             <p className="flex items-center justify-start gap-2">
               <TbBulb className="lg:text-2xl text-xl" />
-              <span>Full-Stack Development</span>
+              <span>Full-Stack Engineer</span>
             </p>
           </motion.div>
-
           <motion.p
             className="text-sm lg:text-lg text-dark/80 mt-2 leading-[1.4] font-light"
             variants={fadeInUp}
@@ -128,7 +149,6 @@ const Contact = () => {
             I typically respond within 24–48 hours. If it&apos;s something
             urgent or time-sensitive, just mention that in the message.
           </motion.p>
-
           <motion.p
             className="text-xs lg:text-sm text-primary mt-2"
             variants={fadeIn}
