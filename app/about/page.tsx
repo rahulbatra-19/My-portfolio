@@ -77,26 +77,44 @@ const About = () => {
 
             <motion.div variants={containerVariant}>
               <AnimatedParagraph>
-                I am passionate about building dynamic, end-to-end web
-                applications that solve real-world problems.
+                I&apos;m a Full Stack Engineer with 2.5+ years of experience
+                building SaaS products, integrations, and mobile applications.
               </AnimatedParagraph>
 
               <AnimatedParagraph className="mt-4">
-                Beyond coding, I constantly explore design trends and user
-                behavior to build products that are not only functional but also
-                intuitive and delightful to use.
-              </AnimatedParagraph>
-
-              <AnimatedParagraph className="mt-4">
-                To see my recent work and projects, please visit my{" "}
+                Since joining{" "}
                 <span
                   className="inline-block text-primary underline-offset-4 underline cursor-pointer"
-                  onClick={() => router.push("/projects")}
+                  onClick={() => window.open("https://bolosign.com", "_blank")}
                 >
-                  projects page
+                  BoloSign
+                </span>{" "}
+                , I&apos;ve worked across the entire stack, shipping 200+
+                production features, building CRM and cloud-storage
+                integrations, and contributing to products used by over 400,000
+                users. I&apos;ve also helped build a React Native application
+                from scratch that has reached 50,000+ downloads across iOS and
+                Android.
+              </AnimatedParagraph>
+
+              <AnimatedParagraph className="mt-4">
+                To see my recent work and projects, please visit my Outside of
+                work, I enjoy building products of my own. I created{" "}
+                <span
+                  className="inline-block text-primary underline-offset-4 underline cursor-pointer"
+                  onClick={() =>
+                    window.open("https://sheetsyncers.com", "_blank")
+                  }
+                >
+                  SheetSyncers
                 </span>
-                . To help everyone learn from my projects, I have shared both
-                live projects and source code.
+                , a CRM-to-Google Sheets synchronization platform and Google
+                Workspace Add-on, where I handled everything from development
+                and deployment to infrastructure and customer support.
+              </AnimatedParagraph>
+              <AnimatedParagraph className="mt-4">
+                I enjoy solving real-world problems, learning new technologies,
+                and taking products from idea to production.
               </AnimatedParagraph>
             </motion.div>
 
@@ -175,9 +193,7 @@ const About = () => {
                         src={skill.image}
                         alt={skill.name}
                         loading="lazy"
-                        className="w-full h-full"
-                        width={100}
-                        height={100}
+                        className="object-contain h-14"
                       />
                     </div>
                     <span className="text-sec font-light md:text-xs text-[10px] leading-[1]  md:h-10 h-6 ">
