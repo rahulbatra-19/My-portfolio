@@ -69,10 +69,10 @@ export const aboutData = [
     title: "Years of Experience",
     desc: "2.5",
   },
-  {
-    title: "Completed Projects",
-    desc: "70",
-  },
+  // {
+  //   title: "Completed Projects",
+  //   desc: "70",
+  // },
   {
     title: "Coding Hours",
     desc: "5K",

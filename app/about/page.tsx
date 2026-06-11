@@ -98,8 +98,8 @@ const About = () => {
               </AnimatedParagraph>
 
               <AnimatedParagraph className="mt-4">
-                To see my recent work and projects, please visit my Outside of
-                work, I enjoy building products of my own. I created{" "}
+                To see my recent work and projects, Outside of work, I enjoy
+                building products of my own. I created{" "}
                 <span
                   className="inline-block text-primary underline-offset-4 underline cursor-pointer"
                   onClick={() =>
@@ -138,7 +138,7 @@ const About = () => {
           </motion.div>
         </motion.div>
       </div>
-      <motion.div
+      {/* <motion.div
         variants={containerVariant}
         initial="hidden"
         whileInView="show"
@@ -159,7 +159,7 @@ const About = () => {
             </h3>
           </motion.div>
         ))}
-      </motion.div>
+      </motion.div> */}
       <div className="w-full rounded-3xl bg-white p-6 mt-6">
         <SectionTitle bgText="My Skills" mainText="My Skills" />
         <div className="grid xl:grid-cols-3 lg:grid-cols-2 grid-cols-1 gap-6">
@@ -205,62 +205,6 @@ const About = () => {
             </motion.div>
           ))}
         </div>
-      </div>
-      <div className="w-full rounded-3xl bg-white p-6 mt-6 ">
-        <SectionTitle bgText="Experience" mainText="Experience" />
-        <motion.div variants={containerVariant} className="mt-4">
-          {workExperience.map((exp, index) => (
-            <motion.div
-              key={index}
-              className="flex xl:gap-4 gap-2 my-8"
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.2 }}
-              variants={fadeInUp}
-            >
-              {/* Timeline Indicator */}
-              <div className="flex flex-col items-center">
-                <div className="border-3 border-lite rounded-full">
-                  <TbPointFilled className="text-primary text-lg" />
-                </div>
-                <div className="h-full w-[3px] bg-lite rounded-b-full" />
-              </div>
-
-              {/* Experience Content */}
-              <div className="flex-1 ">
-                <h3 className="font-semibold lg:text-2xl text-lg">
-                  {exp.role}
-                </h3>
-                <div className="lg:text-base text-xs text-primary">
-                  {exp.company}
-                  <span className=" text-sec"> / {exp.duration}</span>
-                </div>
-                <div className="text-xs text-sec/70 mt-0.5">{exp.location}</div>
-
-                {/* Responsibilities List */}
-                <ul className="lg:list-disc list-none lg:pl-5 pl-1 lg:mt-2 xl:text-base text-sm text-sec font-light space-y-1">
-                  {exp.responsibilities.map((item, i) => (
-                    <li key={i} className="lg:mt-1 mt-3">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Tech Stack */}
-                <div className="flex flex-wrap gap-2 mt-3">
-                  {exp.techStack.map((tech, i) => (
-                    <span
-                      key={i}
-                      className="lg:px-5 px-3 py-0.5 lg:text-sm text-xs rounded-full  text-dark/80 border border-dark/40"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
       </div>
     </>
   );

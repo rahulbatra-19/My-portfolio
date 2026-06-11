@@ -143,9 +143,9 @@ const Home = () => {
                 </div>
                 {/* <p className="mt-2 text-sec text-sm font-light">{exp.desc}</p> */}
                 <ul className="mt-2 text-sec text-sm font-light">
-                  {exp.highlights.map((highlight) => (
-                    <li key={highlight} className="list-disc list-inside">
-                      {highlight}
+                  {exp.achievements.map((achievement) => (
+                    <li key={achievement} className="list-disc list-inside">
+                      {achievement}
                     </li>
                   ))}
                 </ul>
@@ -157,7 +157,7 @@ const Home = () => {
 
       {/* Recent Projects */}
       <MotionCard className="row-span-2">
-        <SectionHeading title="Recent Projects" />
+        <SectionHeading title="Recent Products" />
         <motion.div
           variants={containerVariant}
           className="mt-4 flex flex-col gap-4"
@@ -167,8 +167,8 @@ const Home = () => {
           ))}
         </motion.div>
         <AnimatedButton
-          buttonText="All Projects"
-          onClick={() => router.push("/projects")}
+          buttonText="All Products"
+          onClick={() => router.push("/products")}
         />
       </MotionCard>
 
