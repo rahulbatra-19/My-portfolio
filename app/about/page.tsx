@@ -9,9 +9,8 @@ import {
   fadeInUp,
 } from "@/components/Animation/CardAnimations";
 import AnimatedParagraph from "@/components/Animation/AnimationParagragh";
-import { aboutData, skillsData } from "@/constants/aboutConsts";
-import { workExperience } from "@/constants/workExperience";
-import { TbDownload, TbPointFilled } from "react-icons/tb";
+import { skillsData } from "@/constants/aboutConsts";
+import { TbDownload } from "react-icons/tb";
 import mypicture from "@/assets/MyPicture.png";
 import { useRouter } from "next/navigation";
 import Image from "next/image";

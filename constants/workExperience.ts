@@ -1,3 +1,6 @@
+import sheetsyncersImage from "@/assets/projects/sheetsyncers.jpg";
+import sheetsyncersSmallImage from "@/assets/projects/sheetsyncers.jpg";
+import type { StaticImport } from "next/dist/shared/lib/get-img-props";
 // export const workExperience = [
 //   {
 //     company: "Bolosign",
@@ -61,8 +64,8 @@ export type Product = {
   techStack: string[];
   url?: string;
   linkLabel?: string;
-  image?: string;
-  smallImage?: string;
+  image?:  string | StaticImport;
+  smallImage?: string | StaticImport;
 };
 
 export type WorkExperience = {
@@ -97,6 +100,8 @@ export const workExperience: WorkExperience[] = [
         name: "BoloSign",
         url: "https://bolosign.com",
         linkLabel: "Visit BoloSign",
+        image: sheetsyncersImage,
+        smallImage: sheetsyncersSmallImage,
         description:
           "eSignature platform used by businesses to manage document workflows, approvals, and digital signatures.",
 
@@ -130,6 +135,8 @@ export const workExperience: WorkExperience[] = [
         name: "BoloSign Mobile",
         url: "https://www.boloforms.com/signature/mobile/",
         linkLabel: "View Mobile App",
+        image: sheetsyncersImage,
+        smallImage: sheetsyncersSmallImage,
         description:
           "Mobile application extending the BoloSign platform to iOS and Android users.",
 
@@ -161,6 +168,8 @@ export const workExperience: WorkExperience[] = [
         name: "PDFMaker",
         url: "https://thepdfmaker.com",
         linkLabel: "Visit PDFMaker",
+        image: sheetsyncersImage,
+        smallImage: sheetsyncersSmallImage,
         description:
           "Document generation platform that automates PDF creation through CRM and workflow integrations.",
 

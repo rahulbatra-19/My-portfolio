@@ -9,7 +9,7 @@ import {
 import { motion } from "framer-motion";
 import socialLinks from "../constants/socialConsts";
 import AnimatedButton from "@/components/UI/AnimatedButton";
-import { workExperience } from "@/constants/workExperience";
+import { products, workExperience } from "@/constants/workExperience";
 import {
   containerVariant,
   fadeInLeft,
@@ -49,12 +49,13 @@ const Home = () => {
   const router = useRouter();
   const [isCopied, setIsCopied] = useState(false);
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText("rahul.dev.6.5.01@gmail.com");
+    navigator.clipboard.writeText("rahul@sheetsyncers.com");
     setIsCopied(true);
     setTimeout(() => {
       setIsCopied(false);
     }, 2000);
   };
+  const allProducts = [...projects, ...products];
   return (
     <div className="grid xl:grid-cols-3 lg:grid-cols-2 md:grid-cols-2 grid-cols-1 gap-4">
       {/* Profile Card */}
@@ -162,7 +163,7 @@ const Home = () => {
           variants={containerVariant}
           className="mt-4 flex flex-col gap-4"
         >
-          {projects.slice(0, 2).map((project, idx) => (
+          {allProducts.slice(0, 2).map((project, idx) => (
             <ProjectCardHome project={project} index={idx} key={idx} />
           ))}
         </motion.div>

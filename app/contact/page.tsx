@@ -131,7 +131,7 @@ const Contact = () => {
           >
             <p className="flex items-center justify-start gap-2">
               <TbMail className="lg:text-2xl text-xl" />
-              <span>rahul.dev.6.5.01@gmail.com</span>
+              <span>rahul@sheetsyncers.com</span>
             </p>
             <p className="flex items-center justify-start gap-2">
               <TbMapPin className="lg:text-2xl text-xl" />

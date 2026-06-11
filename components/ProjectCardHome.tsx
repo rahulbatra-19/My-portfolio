@@ -59,12 +59,12 @@ const ProjectCardHome = ({ project, index }: ProjectCardProps) => {
       variants={fadeInUp}
       onClick={handleToggle}
     >
-      {/* <Image
+      <Image
         src={project.image || ""}
         alt={project.name}
         className="w-full hover:scale-110 cursor-pointer transition-all duration-300 ease-in-out aspect-[1.4] object-cover object-center"
         fetchPriority="high"
-      /> */}
+      />
 
       {/* Title Overlay at Top */}
       <div className="absolute top-0 left-0 w-full bg-gradient-to-b to-dark/20 from-transparent text-white px-4 py-3 z-10 h-full flex justify-start items-end group-hover:hidden">
