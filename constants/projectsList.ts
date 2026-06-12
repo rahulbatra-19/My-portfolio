@@ -1,5 +1,5 @@
-import sheetsyncersImage from "@/assets/projects/sheetsyncers.jpg";
-import sheetsyncersSmallImage from "@/assets/projects/sheetsyncers.jpg";
+import sheetsyncersImage from "@/assets/Projects/sheetsyncers.jpg";
+import sheetsyncersSmallImage from "@/assets/Projects/sheetsyncers.jpg";
 export const projects = [
   {
     name: "SheetSyncers",

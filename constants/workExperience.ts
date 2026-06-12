@@ -1,6 +1,6 @@
-import bolosignMobileImage from "@/assets/projects/bolosign_mobile.png";
-import pdfmakerImage from "@/assets/projects/pdfmaker.png";
-import bolosignImage from "@/assets/projects/Bolosign.png";
+import bolosignMobileImage from "@/assets/Projects/bolosign_mobile.png";
+import pdfmakerImage from "@/assets/Projects/pdfmaker.png";
+import bolosignImage from "@/assets/Projects/Bolosign.png";
 import type { StaticImport } from "next/dist/shared/lib/get-img-props";
 
 export type Product = {
