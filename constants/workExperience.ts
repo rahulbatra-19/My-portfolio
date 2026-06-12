@@ -1,61 +1,7 @@
-import sheetsyncersImage from "@/assets/projects/sheetsyncers.jpg";
-import sheetsyncersSmallImage from "@/assets/projects/sheetsyncers.jpg";
+import bolosignMobileImage from "@/assets/projects/bolosign_mobile.png";
+import pdfmakerImage from "@/assets/projects/pdfmaker.png";
+import bolosignImage from "@/assets/projects/Bolosign.png";
 import type { StaticImport } from "next/dist/shared/lib/get-img-props";
-// export const workExperience = [
-//   {
-//     company: "Bolosign",
-//     role: "Software Engineer (Full Stack)",
-//     duration: "Dec 2023 – Present",
-//     location: "Remote",
-//     responsibilities: [
-//       "Engineered and maintained the eSignature document workflow, including signer roles, sequencing, and multi-party signing.",
-//       "Built backend logic for signature request creation, tracking, and status updates using Node.js and MongoDB.",
-//       "Built automated reminder and expiration logic for pending documents, enhancing document lifecycle management and user accountability.",
-//       "Optimized dashboard performance and load times through server-side rendering",
-//       "Integrated third-party platforms (Airtable, Monday.com) to sync user activity and automate business tasks.",
-//     ],
-//     desc: "Contributed to products serving 400K+ users and scaling from $120K ARR to $1M+ ARR.Engineered and maintained the eSignature document workflow, including signer roles, sequencing, and multi-party signing.Built backend logic for signature request creation, tracking, and status updates using Node.js and MongoDB.",
-//     highlights: [
-//       "Delivered 100+ features and integrations for a SaaS platform, helping scale from 50K to 400K+ users and from $120K ARR to $1M+ ARR.",
-//       "Built CRM integrations (HubSpot, Pipedrive, GoHighLevel, Zoho, etc.), enabling enterprise workflows and helping attract higher-value customers.",
-//       "Developed a React Native (Expo) mobile application from scratch, contributing to 50K+ downloads across iOS and Android.",
-//     ],
-//     techStack: [
-//       "React",
-//       "Next.js",
-//       "Node.js",
-//       "Express",
-//       "MongoDB",
-//       "Tailwind CSS",
-//       "AWS S3",
-//       "AWS Lambda",
-//     ],
-//   },
-//   // {
-//   //   company: "SheetSyncers",
-//   //   role: "Founder & Developer",
-//   //   duration: "Mar 2026 – Present",
-//   //   location: "India, Delhi",
-//   //   responsibilities: [
-//   //     "Built and optimized a mobile application for syncing Google Sheets with Microsoft Excel using React Native and TypeScript.",
-//   //     "Implemented a robust backend using Node.js and MongoDB to handle data synchronization and API requests.",
-//   //     "Developed a user-friendly interface with React Native and TypeScript to ensure seamless syncing between Google Sheets and Microsoft Excel.",
-//   //     "Built a scalable backend using Node.js and MongoDB to handle data synchronization and API requests.",
-//   //     "Built a user-friendly interface with React Native and TypeScript to ensure seamless syncing between Google Sheets and Microsoft Excel.",
-//   //   ],
-//   //   desc: "Worked on building and testing modern, responsive frontend applications using React.",
-//   //   techStack: [
-//   //     "React",
-//   //     "Next.js",
-//   //     "JavaScript",
-//   //     "Playwright",
-//   //     "Angular",
-//   //     "HTML",
-//   //     "CSS",
-//   //     "Git",
-//   //   ],
-//   // },
-// ];
 
 export type Product = {
   name: string;
@@ -64,7 +10,7 @@ export type Product = {
   techStack: string[];
   url?: string;
   linkLabel?: string;
-  image?:  string | StaticImport;
+  image?: string | StaticImport;
   smallImage?: string | StaticImport;
 };
 
@@ -100,8 +46,8 @@ export const workExperience: WorkExperience[] = [
         name: "BoloSign",
         url: "https://bolosign.com",
         linkLabel: "Visit BoloSign",
-        image: sheetsyncersImage,
-        smallImage: sheetsyncersSmallImage,
+        image: bolosignImage,
+        smallImage: bolosignImage,
         description:
           "eSignature platform used by businesses to manage document workflows, approvals, and digital signatures.",
 
@@ -135,8 +81,8 @@ export const workExperience: WorkExperience[] = [
         name: "BoloSign Mobile",
         url: "https://www.boloforms.com/signature/mobile/",
         linkLabel: "View Mobile App",
-        image: sheetsyncersImage,
-        smallImage: sheetsyncersSmallImage,
+        image: bolosignMobileImage,
+        smallImage: bolosignMobileImage,
         description:
           "Mobile application extending the BoloSign platform to iOS and Android users.",
 
@@ -168,8 +114,8 @@ export const workExperience: WorkExperience[] = [
         name: "PDFMaker",
         url: "https://thepdfmaker.com",
         linkLabel: "Visit PDFMaker",
-        image: sheetsyncersImage,
-        smallImage: sheetsyncersSmallImage,
+        image: pdfmakerImage,
+        smallImage: pdfmakerImage,
         description:
           "Document generation platform that automates PDF creation through CRM and workflow integrations.",
 

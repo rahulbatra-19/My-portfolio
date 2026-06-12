@@ -157,17 +157,15 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
           />
           <motion.div
             variants={fadeIn}
-            className="w-full lg:rounded-3xl rounded-lg overflow-hidden border-lite bg-lite lg:border-8 border-2 flex justify-center items-center aspect-[1.4]"
+            className="w-full lg:rounded-3xl rounded-lg overflow-hidden border-lite bg-lite lg:border-8 border-2 flex justify-center items-center aspect-video"
           >
             {product.smallImage ? (
               <Image
                 onClick={() => product.image && setIsModalOpen(true)}
                 src={product.smallImage || ""}
                 alt={product.name}
-                width={800}
-                height={560}
                 loading="lazy"
-                className="w-full hover:scale-110 cursor-zoom-in transition-all duration-300 ease-in-out aspect-[1.4] object-cover object-center"
+                className="w-full hover:scale-110 cursor-zoom-in transition-all duration-300 ease-in-out aspect-video object-fill object-center"
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-lite to-primary/10">

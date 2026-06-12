@@ -46,6 +46,7 @@ import SQS from "@/assets/skills/SQS.png";
 import SES from "@/assets/skills/SES.png";
 import githubActions from "@/assets/skills/GitHubActions.png";
 import docker from "@/assets/skills/docker.png";
+import aws from "@/assets/skills/aws.png";
 
 // Integrations
 import hubspot from "@/assets/skills/hubspot1.png";
@@ -62,6 +63,8 @@ import googleAs from "@/assets/skills/GoogleAS.png";
 import dropbox from "@/assets/skills/dropbox.png";
 import revenueCat from "@/assets/skills/revenueCat.png";
 import appsflyer from "@/assets/skills/appsflyer.png";
+
+
 
 
 export const aboutData = [
@@ -242,9 +245,9 @@ export const topTools = [
   { name: "React", image: react },
   { name: "Redux Toolkit", image: reduxToolkit },
   { name: "TypeScript", image: typeScript },
-  { name: "Git", image: git },
   { name: "Node JS", image: nodejs },
   { name: "MongoDB", image: mongodb },
   { name: "React Native", image: reactNative },
-  { name: "TailwindCSS", image: tailwind },
+  { name: "AWS", image: aws },
+  { name: "Expo", image: expo },
 ];

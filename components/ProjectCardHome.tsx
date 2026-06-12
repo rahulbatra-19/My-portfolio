@@ -9,12 +9,12 @@ import Image from "next/image";
 
 type Project = {
   name: string;
-//   image: string;
+  image: string;
   tech: string[];
-  about: string;
   github: string;
   liveUrl: string;
-//   smallImage: string;
+  description: string;
+  //   smallImage: string;
 };
 
 type ProjectCardProps = {
@@ -62,6 +62,7 @@ const ProjectCardHome = ({ project, index }: ProjectCardProps) => {
       <Image
         src={project.image || ""}
         alt={project.name}
+        fill={true}
         className="w-full hover:scale-110 cursor-pointer transition-all duration-300 ease-in-out aspect-[1.4] object-cover object-center"
         fetchPriority="high"
       />
@@ -88,7 +89,7 @@ const ProjectCardHome = ({ project, index }: ProjectCardProps) => {
             {project.name}
           </h1>
           <p className="lg:text-base text-sm text-sec font-extralight mt-1 mb-2 lg:leading-[1.3] leading-[1.1]">
-            {project.about}
+            {project?.description}
           </p>
         </div>
 
