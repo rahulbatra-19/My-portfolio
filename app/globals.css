@@ -53,7 +53,6 @@ body {
   font-display: swap;
 }
 
-
 @font-face {
   font-family: "Bricolage Grotesque";
   src: url("../assets/fonts/BricolageGrotesque-Bold.ttf") format("truetype");
@@ -70,6 +69,20 @@ body {
   --color-light: #ffffff;
   --color-dgray: #333740;
   --color-warn: #ffc857;
+  --color-page: #f0f2f5;
+  }
+  
+  /* Dark theme: override the semantic color tokens so every `bg-*`/`text-*`
+                                       utility built on them flips automatically when `.dark` is on <html>. */
+  .dark {
+    --color-primary: #6286ff;
+    --color-sec: #9aa3b8;
+    --color-lite: #232936;
+    --color-dark: #e8eaf0;
+    --color-light: #171b22;
+    --color-dgray: #c3c8d2;
+    --color-warn: #ffc857;
+    --color-page: #0e1117;
 }
 
 :root {
@@ -87,19 +100,27 @@ body {
 }
 
 body {
-  background-color: #f0f2f5;
+  transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
 }
 
 .stroke-text {
-  text-shadow: 1px 1px 0 var(--stroke-color), -1px 1px 0 var(--stroke-color),
-    -1px -1px 0 var(--stroke-color), 1px -1px 0 var(--stroke-color);
-  color: white;
+  text-shadow:
+      1px 1px 0 var(--stroke-color),
+      -1px 1px 0 var(--stroke-color),
+      -1px -1px 0 var(--stroke-color),
+      1px -1px 0 var(--stroke-color);
+    color: var(--color-lite);
   letter-spacing: 2px;
 }
 
 .stroke-text2 {
-  text-shadow: 1px 1px 0 var(--stroke-color2), -1px 1px 0 var(--stroke-color2),
-    -1px -1px 0 var(--stroke-color2), 1px -1px 0 var(--stroke-color2);
+  text-shadow:
+      1px 1px 0 var(--stroke-color2),
+      -1px 1px 0 var(--stroke-color2),
+      -1px -1px 0 var(--stroke-color2),
+      1px -1px 0 var(--stroke-color2);
   color: white;
   letter-spacing: 2px;
 }

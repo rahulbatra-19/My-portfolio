@@ -20,7 +20,7 @@ const About = () => {
 
   return (
     <>
-      <div className="w-full rounded-3xl bg-white p-6">
+      <div className="w-full rounded-3xl bg-light p-6">
         <SectionTitle bgText="About Me" mainText="About Me" />
 
         <motion.div className="grid lg:grid-cols-3 grid-cols-1 gap-6">
@@ -122,7 +122,7 @@ const About = () => {
               className="w-full flex justify-end items-center my-6"
             >
               <button
-                className="px-8 py-3 bg-primary text-light rounded-lg cursor-pointer flex justify-center items-center gap-2"
+                className="px-8 py-3 bg-primary text-white rounded-lg cursor-pointer flex justify-center items-center gap-2"
                 onClick={() =>
                   window.open(
                     "https://drive.google.com/file/d/1AvYBkypp6vja9ohgmGwFKfseZKNleTZj/view?usp=sharing",
@@ -148,7 +148,7 @@ const About = () => {
           <motion.div
             key={title}
             variants={fadeInUp}
-            className="flex flex-col gap-2 bg-white p-6 lg:py-16 rounded-3xl xl:aspect-square lg:aspect-auto aspect-square justify-center items-center"
+            className="flex flex-col gap-2 bg-light p-6 lg:py-16 rounded-3xl xl:aspect-square lg:aspect-auto aspect-square justify-center items-center"
           >
             <p className="text-sec  font-bold tracking-wide w-full flex justify-center items-center xl:text-8xl md:text-9xl text-5xl stroke-text2">
               {desc} <span className="font-extralight">+</span>
@@ -159,7 +159,7 @@ const About = () => {
           </motion.div>
         ))}
       </motion.div> */}
-      <div className="w-full rounded-3xl bg-white p-6 mt-6">
+      <div className="w-full rounded-3xl bg-light p-6 mt-6">
         <SectionTitle bgText="My Skills" mainText="My Skills" />
         <div className="grid xl:grid-cols-3 lg:grid-cols-2 grid-cols-1 gap-6">
           {skillsData.map((section) => (
@@ -187,7 +187,7 @@ const About = () => {
                     variants={fadeInLeft}
                     className=" text-center flex justify-center items-center flex-col gap-2 "
                   >
-                    <div className="aspect-square w-full bg-white rounded-xl flex justify-center items-center">
+                    <div className="aspect-square w-full bg-light rounded-xl flex justify-center items-center">
                       <Image
                         src={skill.image}
                         alt={skill.name}

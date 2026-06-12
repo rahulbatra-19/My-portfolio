@@ -15,7 +15,7 @@ import {
 
 const Experience = () => {
   return (
-    <div className="w-full rounded-2xl sm:rounded-3xl bg-white p-4 sm:p-6 mt-4 sm:mt-6 overflow-hidden">
+    <div className="w-full rounded-2xl sm:rounded-3xl bg-light p-4 sm:p-6 mt-4 sm:mt-6 overflow-hidden">
       <SectionTitle bgText="Experience" mainText="Experience" />
 
       <motion.div
@@ -29,7 +29,7 @@ const Experience = () => {
           <motion.div
             key={title}
             variants={fadeInUp}
-            className="flex flex-col gap-1 sm:gap-2 bg-white p-3 sm:p-5 lg:p-6 lg:py-14 rounded-2xl sm:rounded-3xl min-h-[108px] sm:min-h-[140px] lg:min-h-0 xl:aspect-square lg:aspect-auto justify-center items-center"
+            className="flex flex-col gap-1 sm:gap-2 bg-light p-3 sm:p-5 lg:p-6 lg:py-14 rounded-2xl sm:rounded-3xl min-h-[108px] sm:min-h-[140px] lg:min-h-0 xl:aspect-square lg:aspect-auto justify-center items-center"
           >
             <p className="text-sec font-bold tracking-wide w-full flex justify-center items-center text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl stroke-text2 leading-none">
               {desc}
@@ -55,7 +55,7 @@ const Experience = () => {
             variants={fadeInUp}
           >
             <div className="hidden sm:flex flex-col items-center pt-1 sm:pt-2 shrink-0">
-              <div className="border-3 border-lite rounded-full bg-white">
+              <div className="border-3 border-lite rounded-full bg-light">
                 <TbPointFilled className="text-primary text-base sm:text-lg" />
               </div>
               <div className="h-full w-[2px] sm:w-[3px] bg-lite rounded-b-full mt-1" />
@@ -116,7 +116,7 @@ const Experience = () => {
                       viewport={{ once: true, amount: 0.1 }}
                       variants={fadeInUp}
                       transition={{ delay: productIndex * 0.05 }}
-                      className="group rounded-xl sm:rounded-2xl border border-lite bg-white p-4 sm:p-5 lg:p-6 shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-300 border-l-4 border-l-primary min-w-0"
+                      className="group rounded-xl sm:rounded-2xl border border-lite bg-light p-4 sm:p-5 lg:p-6 shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-300 border-l-4 border-l-primary min-w-0"
                     >
                       <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-start sm:justify-between gap-3 sm:gap-4">
                         <div className="flex-1 min-w-0">
@@ -145,7 +145,7 @@ const Experience = () => {
                             href={product.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto shrink-0 rounded-lg border border-dark/10 bg-lite px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm text-dark hover:bg-primary hover:text-light hover:border-primary transition-all duration-300"
+                            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto shrink-0 rounded-lg border border-dark/10 bg-lite px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm text-dark hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
                           >
                             <span className="truncate">
                               {product.linkLabel ?? "Visit Site"}

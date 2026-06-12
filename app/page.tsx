@@ -31,7 +31,7 @@ const MotionCard = ({
   className?: string;
 }) => (
   <motion.div
-    className={`bg-white p-6 rounded-3xl ${className}`}
+    className={`bg-light p-6 rounded-3xl ${className}`}
     variants={containerVariant}
     initial="hidden"
     whileInView="show"
@@ -81,7 +81,7 @@ const Home = () => {
         </div>
         <div className="flex gap-2 w-full">
           <button
-            className="px-4 py-3 bg-primary text-light rounded-lg cursor-pointer mb-4 flex justify-center items-center gap-2"
+            className="px-4 py-3 bg-primary text-white rounded-lg cursor-pointer mb-4 flex justify-center items-center gap-2"
             onClick={() =>
               window.open(
                 "https://drive.google.com/file/d/1AvYBkypp6vja9ohgmGwFKfseZKNleTZj/view?usp=sharing",
@@ -93,7 +93,7 @@ const Home = () => {
             <TbDownload className="text-xl" />
           </button>
           <button
-            className="px-4 py-3 bg-white text-dark rounded-lg cursor-pointer mb-4 flex justify-center items-center gap-2 border border-dark flex-1"
+            className="px-4 py-3 bg-light text-dark rounded-lg cursor-pointer mb-4 flex justify-center items-center gap-2 border border-dark flex-1"
             onClick={handleCopyEmail}
           >
             {isCopied ? "Copied" : "Copy Email"}

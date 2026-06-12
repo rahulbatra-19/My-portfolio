@@ -17,7 +17,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Rahul Batra - Software Engineer",
-  description: "Rahul Batra - Software Engineer",
+  description:
+    "Full Stack Developer specializing in React, Next.js, Node.js, and SaaS products.",
   icons: {
     icon: "/favicon.png",
   },
@@ -31,9 +32,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(localStorage.getItem('theme')!=='light'){document.documentElement.classList.add('dark');}}catch(e){document.documentElement.classList.add('dark');}})();`,
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col bg-page text-dark">
         <NavBar />
         <div className="mx-auto max-w-[1280px] px-4 lg:pt-8 pt-2 mt-20">
           {children}

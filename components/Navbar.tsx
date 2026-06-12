@@ -11,6 +11,7 @@ import {
 import { useRouter } from "next/navigation";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const NavBar = () => {
   const router = useRouter();
@@ -37,7 +38,7 @@ const NavBar = () => {
   return (
     <div
       className={`lg:flex w-full fixed top-0 left-0 ${
-        scrolled ? "bg-white " : "bg-transparent"
+        scrolled ? "bg-light " : "bg-transparent"
       }  z-50`}
       style={
         scrolled ? { boxShadow: "0 4px 12px 10px rgba(0, 0, 0, 0.04)" } : {}
@@ -74,6 +75,7 @@ const NavBar = () => {
               </Link>
             );
           })}
+          <ThemeToggle className="text-2xl h-10 w-10 border border-lite hover:border-dark/20" />
           <button
             className="bg-dark text-light px-10 py-2.5 rounded-lg text-base hover:cursor-pointer"
             onClick={() => router.push("/contact")}
@@ -83,7 +85,8 @@ const NavBar = () => {
         </nav>
 
         {/* Mobile Icon */}
-        <div className="lg:hidden flex">
+        <div className="lg:hidden flex items-center gap-2">
+          <ThemeToggle className="bg-light h-12 w-12 text-2xl border border-lite" />
           <div
             className="bg-light h-12 w-12 flex justify-center items-center rounded-lg text-3xl cursor-pointer border border-lite"
             onClick={() => setIsOpen(true)}
@@ -108,7 +111,7 @@ const NavBar = () => {
 
               {/* Sliding Panel */}
               <motion.div
-                className="lg:hidden block w-full h-[100dvh] bg-white fixed top-0 left-0 z-50"
+                className="lg:hidden block w-full h-dvh bg-light fixed top-0 left-0 z-50"
                 variants={mobileMenuVariant as Variants}
                 initial="hidden"
                 animate="show"
@@ -124,7 +127,8 @@ const NavBar = () => {
                   >
                     Rahul<span className="font-bold">Batra</span>
                   </div>
-                  <div className="lg:hidden flex">
+                  <div className="lg:hidden flex items-center gap-2">
+                    <ThemeToggle className="bg-lite rounded-full h-12 w-12 text-2xl" />
                     <div
                       className="bg-lite rounded-full h-12 w-12 flex justify-center items-center text-2xl cursor-pointer"
                       onClick={() => setIsOpen(false)}

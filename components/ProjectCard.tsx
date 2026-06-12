@@ -236,7 +236,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           </button>
           <button
             onClick={() => window.open(project.liveUrl, "_blank")}
-            className="flex justify-center items-center lg:gap-2 gap-1 bg-primary/90 hover:bg-primary text-light lg:px-6 px-4 py-2.5 rounded-lg cursor-pointer transition-all duration-300 ease-in-out"
+            className="flex justify-center items-center lg:gap-2 gap-1 bg-primary/90 hover:bg-primary text-white lg:px-6 px-4 py-2.5 rounded-lg cursor-pointer transition-all duration-300 ease-in-out"
           >
             Live Project
             <TbArrowElbowRight className="text-xl" />

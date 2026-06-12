@@ -13,7 +13,7 @@ import { projects } from "@/constants/projectsList";
 const Products = () => {
   const allProducts = [...projects, ...products];
   return (
-    <div className="w-full rounded-3xl bg-white p-6">
+    <div className="w-full rounded-3xl bg-light p-6">
       <SectionTitle bgText="Products" mainText="Products" />
       <motion.p
         className="text-sec lg:text-xl text-sm font-light mb-4"

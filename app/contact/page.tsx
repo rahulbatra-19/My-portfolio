@@ -75,7 +75,7 @@ const Contact = () => {
   }, []);
 
   return (
-    <div className="w-full rounded-3xl bg-white p-6 pb-8">
+    <div className="w-full rounded-3xl bg-light p-6 pb-8">
       <SectionTitle bgText="Contact" mainText="Contact" />
       <motion.div
         variants={containerVariant}
@@ -85,7 +85,7 @@ const Contact = () => {
       >
         {/* Left Side - Info Section */}
         <motion.div
-          className="flex flex-col justify-start rounded-xl lg:bg-lite/50 bg-white lg:p-6 p-0"
+          className="flex flex-col justify-start rounded-xl lg:bg-lite/50 bg-light lg:p-6 p-0"
           variants={containerVariant}
         >
           <h2 className="text-3xl font-bold">
@@ -208,7 +208,7 @@ const Contact = () => {
 
           <motion.button
             type="submit"
-            className="bg-dark/90 text-white px-5 py-4 rounded-xl hover:bg-dark transition w-full flex items-center justify-center gap-2 cursor-pointer disabled:bg-sec/50"
+            className="bg-dark/90 text-light px-5 py-4 rounded-xl hover:bg-dark transition w-full flex items-center justify-center gap-2 cursor-pointer disabled:bg-sec/50"
             disabled={isSending}
             variants={fadeInUp}
           >
