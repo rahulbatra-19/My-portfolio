@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { fadeInUp } from "@/components/Animation/CardAnimations";
 import { useIsMobile } from "@/components/Hooks/useIsMobile";
 import Image from "next/image";
+import { Product } from "@/constants/workExperience";
 
 type Project = {
   name: string;
@@ -18,7 +19,7 @@ type Project = {
 };
 
 type ProjectCardProps = {
-  project: Project;
+  project: Product;
   index: number;
 };
 
@@ -94,7 +95,7 @@ const ProjectCardHome = ({ project, index }: ProjectCardProps) => {
         </div>
 
         <div className="mt-2 mb-4 flex justify-start items-center lg:gap-4 gap-2">
-          <button
+          {/* <button
             onClick={(e) => {
               e.stopPropagation();
               window.open(project.github, "_blank");
@@ -106,12 +107,12 @@ const ProjectCardHome = ({ project, index }: ProjectCardProps) => {
               <span className="xl:hidden lg:inline-flex hidden">View</span>
               <span> Code</span>
             </span>
-          </button>
+          </button> */}
 
           <button
             onClick={(e) => {
               e.stopPropagation();
-              window.open(project.liveUrl, "_blank");
+              window.open(project.url, "_blank");
             }}
             className="flex justify-center items-center lg:gap-2 gap-1 bg-primary/90 hover:bg-primary text-white lg:px-6 px-4 py-2.5 rounded-lg cursor-pointer transition-all duration-300 ease-in-out"
           >

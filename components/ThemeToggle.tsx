@@ -10,8 +10,12 @@ const ThemeToggle = ({ className = "" }: { className?: string }) => {
 
   useEffect(() => {
     const isDark = document.documentElement.classList.contains("dark");
-    setTheme(isDark ? "dark" : "light");
-    setMounted(true);
+    setTimeout(() => {
+      setTheme(isDark ? "dark" : "light");
+    }, 100);
+    setTimeout(() => {
+      setMounted(true);
+    }, 100);
   }, []);
 
   const toggle = () => {
