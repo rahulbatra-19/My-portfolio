@@ -4,6 +4,7 @@ import "./globals.css";
 import NavBar from "@/components/Navbar";
 import Footer from "@/components/Footbar";
 import BlurBackgroundCircles from "@/components/UI/BlurBackgroundCircles";
+import { siteConfig, siteUrl } from "@/constants/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,11 +17,56 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rahul Batra - Software Engineer",
-  description:
-    "Full Stack Developer specializing in React, Next.js, Node.js, and SaaS products.",
-  icons: {
-    icon: "/favicon.png",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: siteConfig.title,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  applicationName: `${siteConfig.name} Portfolio`,
+  keywords: [
+    "Rahul Batra",
+    "Full Stack Developer",
+    "Software Engineer",
+    "React Developer",
+    "Next.js Developer",
+    "Node.js Developer",
+    "SaaS Developer",
+    "Web Developer",
+    "Frontend Engineer",
+    "Backend Engineer",
+    "Portfolio",
+  ],
+  authors: [{ name: siteConfig.name, url: siteUrl }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: siteUrl,
+    siteName: siteConfig.name,
+    title: siteConfig.title,
+    description: siteConfig.shortDescription,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.shortDescription,
+    creator: siteConfig.twitter,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
