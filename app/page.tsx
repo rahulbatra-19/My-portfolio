@@ -84,7 +84,7 @@ const Home = () => {
             className="px-4 py-3 bg-primary text-white rounded-lg cursor-pointer mb-4 flex justify-center items-center gap-2"
             onClick={() =>
               window.open(
-                "https://drive.google.com/file/d/1AvYBkypp6vja9ohgmGwFKfseZKNleTZj/view?usp=sharing",
+                "https://drive.google.com/file/d/1mBsZzFRQKTVsaaFWLKuRe_ZF2GVS6QIZ/view?usp=drive_link",
                 "_blank",
               )
             }

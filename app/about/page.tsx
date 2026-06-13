@@ -125,7 +125,7 @@ const About = () => {
                 className="px-8 py-3 bg-primary text-white rounded-lg cursor-pointer flex justify-center items-center gap-2"
                 onClick={() =>
                   window.open(
-                    "https://drive.google.com/file/d/1AvYBkypp6vja9ohgmGwFKfseZKNleTZj/view?usp=sharing",
+                    "https://drive.google.com/file/d/1mBsZzFRQKTVsaaFWLKuRe_ZF2GVS6QIZ/view?usp=drive_link",
                     "_blank",
                   )
                 }
