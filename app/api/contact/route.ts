@@ -9,12 +9,12 @@ export async function POST(req: Request) {
     const { fullName, email, message } = await req.json();
 
      const { error } = await resend.emails.send({
-      from: process.env.CONTACT_FROM_EMAIL!,
-      to: process.env.CONTACT_TO_EMAIL!,
-      replyTo: email,
-      subject: `Portfolio Contact from ${fullName}`,
-      text: `Name: ${fullName}\nEmail: ${email}\n\n${message}`,
-    });
+       from: process.env.CONTACT_FROM_EMAIL!,
+       to: process.env.CONTACT_TO_EMAIL!,
+       replyTo: email,
+       subject: `Portfolio Contact from - ${fullName}`,
+       text: `Name: ${fullName}\nEmail: ${email}\n\n${message}`,
+     });
     if (error) {
       return Response.json({ error: error.message }, { status: 500 });
     }
