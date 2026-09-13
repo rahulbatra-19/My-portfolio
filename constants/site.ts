@@ -11,7 +11,7 @@ export const siteConfig = {
   name: "Rahul Batra",
   title: "Rahul Batra - Full Stack Software Engineer",
   description:
-    "Rahul Batra is a Full Stack Software Engineer with 2.5+ years of experience building SaaS products, integrations, and mobile applications with React, Next.js, and Node.js.",
+    "Rahul Batra is a Full Stack Engineer with 3+ years of experience building SaaS products, integrations, and mobile applications with React, Next.js, and Node.js.",
   shortDescription:
     "Full Stack Software Engineer building SaaS products, integrations, and mobile apps with React, Next.js, and Node.js.",
   twitter: "@Rahul_batra_dev",

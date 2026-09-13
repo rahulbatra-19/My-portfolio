@@ -53,7 +53,7 @@ import appsflyer from "@/assets/Skills/appsflyer.png";
 export const aboutData = [
   {
     title: "Years of Experience",
-    desc: "2.5",
+    desc: "3+",
   },
   // {
   //   title: "Completed Projects",

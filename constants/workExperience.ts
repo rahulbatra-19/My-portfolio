@@ -151,7 +151,7 @@ export const products: Product[] = workExperience.flatMap(
 export const workExperienceData = [
   {
     title: "Years of Experience",
-    desc: "2.5",
+    desc: "3+",
   },
   {
     title: "Users Served",

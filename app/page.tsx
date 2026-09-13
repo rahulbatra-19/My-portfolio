@@ -75,7 +75,7 @@ const Home = () => {
             variants={fadeInUp}
             className="text-sec text-base font-light leading-5 mt-1"
           >
-            Full Stack Engineer with 2.5+ years of experience building SaaS
+            Full Stack Engineer with 3+ years of experience building SaaS
             products, integrations, and mobile applications.
           </motion.p>
         </div>

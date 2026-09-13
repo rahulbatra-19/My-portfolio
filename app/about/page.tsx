@@ -76,7 +76,7 @@ const About = () => {
 
             <motion.div variants={containerVariant}>
               <AnimatedParagraph>
-                I&apos;m a Full Stack Engineer with 2.5+ years of experience
+                I&apos;m a Full Stack Engineer with 3+ years of experience
                 building SaaS products, integrations, and mobile applications.
               </AnimatedParagraph>
 
