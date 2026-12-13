@@ -19,6 +19,7 @@ import { topTools } from "@/constants/aboutConsts";
 import mypicture from "@/assets/MyPicture.png";
 import { projects } from "@/constants/projectsList";
 import ProjectCardHome from "@/components/ProjectCardHome";
+import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -75,8 +76,11 @@ const Home = () => {
             variants={fadeInUp}
             className="text-sec text-base font-light leading-5 mt-1"
           >
-            Full Stack Engineer with 3+ years of experience building SaaS
-            products, integrations, and mobile applications.
+            <strong className="block font-medium text-dark mb-2">
+              Full Stack Engineer · Applied AI
+            </strong>
+            I have 3+ years of experience building SaaS and mobile apps.
+            I built SheetSyncers to bring CRM data into Google Sheets.
           </motion.p>
         </div>
         <div className="flex gap-2 w-full">
@@ -167,6 +171,12 @@ const Home = () => {
             <ProjectCardHome project={project} index={idx} key={idx} />
           ))}
         </motion.div>
+        <Link
+          href="/products#copilot"
+          className="block mt-4 text-primary underline underline-offset-4"
+        >
+          How I built the SheetSyncers AI Copilot →
+        </Link>
         <AnimatedButton
           buttonText="All Products"
           onClick={() => router.push("/products")}

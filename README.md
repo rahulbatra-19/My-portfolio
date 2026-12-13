@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rahul Batra · Portfolio
 
-## Getting Started
+[Live portfolio](https://rahulbatra.vercel.app/) · [SheetSyncers case study](https://rahulbatra.vercel.app/products#copilot)
 
-First, run the development server:
+Next.js App Router, TypeScript, Tailwind CSS, Framer Motion and Resend.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Local development
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Use Node.js 22 and run `npm install` followed by `npm run dev`.
+Open http://localhost:3000. Run `npm run lint` and `npm run build` before deployment.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `constants/projectsList.ts` contains independent projects.
+- `constants/workExperience.ts` contains employment history and team products.
+- `app/products/page.tsx` includes the Copilot walkthrough.
+- `constants/site.ts` supplies page and social metadata.
 
-## Learn More
+## Configuration
 
-To learn more about Next.js, take a look at the following resources:
+Set `NEXT_PUBLIC_SITE_URL` to the canonical production origin.
+For contact delivery, set `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (verified sender)
+and `CONTACT_TO_EMAIL` in .env.local or the deployment settings. Keep these
+server variables private. Without them the contact endpoint returns 503.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The contact route limits valid submissions per running instance over ten minutes.
+It allows five per Vercel client IP or thirty shared when no trusted IP is
+available. Cold starts reset counters. Use an edge rule for deployment-wide limits.
