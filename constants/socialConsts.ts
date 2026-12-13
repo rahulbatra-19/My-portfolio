@@ -23,7 +23,7 @@ const socialLinks: SocialLink[] = [
   },
   {
     icon: TbBrandLinkedin,
-    link: "https://www.linkedin.com/in/rahul-batra-739ba6203/",
+    link: "https://www.linkedin.com/in/rahulbatra06",
   },
   {
     icon: TbBrandYoutube,

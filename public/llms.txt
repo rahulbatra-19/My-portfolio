@@ -1,0 +1,26 @@
+# Rahul Batra
+
+> AI + Full Stack Engineer with 3+ years of experience building production SaaS applications, including an AI-first e-signature platform serving 450K+ users.
+
+Rahul Batra builds LLM-powered product features using LLM APIs, retrieval-augmented generation (RAG), embeddings, vector databases, semantic search, vector similarity search, prompt engineering, function calling, and structured outputs.
+
+## Focus
+
+- AI + Full Stack Engineering
+- LLM applications and document processing
+- RAG pipelines, embeddings, and vector search
+- React, Next.js, TypeScript, Node.js, Python, FastAPI
+- SaaS architecture, multi-tenant systems, and secure API integrations
+
+## Experience
+
+- Software Engineer (Full Stack) at BoloSign (formerly BoloForms), Dec 2023 – Present
+- Built AI-powered document analysis, automatic field placement, spam detection, summarization, and structured information extraction
+- Independently launched SheetSyncers, an AI-powered CRM-to-Google Sheets SaaS with 350+ users
+
+## Links
+
+- Portfolio: https://rahulbatra.vercel.app
+- GitHub: https://github.com/rahulbatra-19
+- LinkedIn: https://www.linkedin.com/in/rahulbatra06
+- SheetSyncers: https://sheetsyncers.com

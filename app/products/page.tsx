@@ -19,9 +19,10 @@ const Products = () => {
         className="text-sec lg:text-xl text-sm font-light mb-4"
         variants={fadeIn}
       >
-        Products I&apos;ve built and contributed to at BoloForms — spanning
-        eSignature workflows, mobile applications, and document automation
-        platforms used by hundreds of thousands of users.
+        Products I&apos;ve built and contributed to, spanning AI-first
+        e-signature workflows, LLM-powered document processing, AI-assisted CRM
+        automation, mobile applications, and SaaS platforms used by hundreds of
+        thousands of users.
       </motion.p>
 
       <motion.div

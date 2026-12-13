@@ -26,19 +26,19 @@ export type WorkExperience = {
 
 export const workExperience: WorkExperience[] = [
   {
-    company: "BoloForms",
+    company: "BoloSign (formerly BoloForms)",
     role: "Software Engineer (Full Stack)",
     duration: "Dec 2023 - Present",
     location: "Remote",
 
     overview:
-      "Working across web, mobile, integrations, and cloud infrastructure to build SaaS products serving hundreds of thousands of users.",
+      "Building AI-first e-signature SaaS across web, mobile, LLM-powered document workflows, integrations, and cloud infrastructure for 450K+ users.",
 
     achievements: [
-      "Delivered 100+ production features and integrations.",
-      "Contributed to scaling products from 50K to 400K+ users.",
-      "Contributed during growth from $120K ARR to $1M+ ARR.",
-      "Worked directly with customers to build custom workflow solutions.",
+      "Owned end-to-end development of core features for an AI-first e-signature platform.",
+      "Contributed to 10x user growth, reaching 450K+ users and $1M+ ARR.",
+      "Built AI-powered features for document analysis, automatic field placement, and spam detection.",
+      "Developed LLM workflows for summarization, structured extraction, and document analysis.",
     ],
 
     products: [
@@ -49,29 +49,37 @@ export const workExperience: WorkExperience[] = [
         image: bolosignImage,
         smallImage: bolosignImage,
         description:
-          "eSignature platform used by businesses to manage document workflows, approvals, and digital signatures.",
+          "AI-first e-signature platform used by businesses to manage document workflows, approvals, digital signatures, and LLM-powered document analysis.",
 
         highlights: [
-          "Delivered 100+ production features across document workflows, automation, integrations, and user experience improvements.",
-          "Built CRM integrations including HubSpot, Pipedrive, and GoHighLevel, expanding workflow automation capabilities and supporting adoption among premium and enterprise customers.",
-          "Developed cloud storage integrations with Google Drive, Dropbox, OneDrive, Box, and SharePoint.",
-          "Implemented OAuth authentication flows, webhook processing, and secure API integrations.",
-          "Worked directly with customers to understand workflows and deliver automation solutions.",
-          "Contributed to platform growth from 50K users and $120K ARR to 400K+ users and $1M+ ARR.",
+          "Owned end-to-end development of core features using React, Next.js, TypeScript, and Node.js, contributing to 450K+ users and $1M+ ARR.",
+          "Developed LLM-powered document processing workflows for summarization, structured information extraction, and automated analysis using document chunking, embeddings, vector databases, and semantic search.",
+          "Improved LLM application reliability through prompt engineering, structured outputs, response validation, context management, and token optimization.",
+          "Built AI-powered features for document analysis, automatic field placement, and spam detection.",
+          "Engineered an interactive PDF editor with drag-and-drop field placement, resizing, real-time previews, and high-fidelity, print-ready document rendering.",
+          "Built 9+ CRM and cloud storage integrations across HubSpot, Pipedrive, GoHighLevel, Zoho CRM, Google Drive, Dropbox, OneDrive, Box, and SharePoint using OAuth 2.0, REST APIs, webhooks, and asynchronous processing.",
+          "Contributed to enterprise security through multi-tenant architecture, RBAC, workspace isolation, audit logging, granular permissions, rate limiting, and DDoS mitigation.",
+          "Improved backend performance and reliability through background job queues, caching, database optimization, and Docker-based deployments on AWS with CI/CD.",
         ],
         techStack: [
           "React",
           "Next.js",
           "TypeScript",
           "Node.js",
+          "Python",
+          "LLM APIs",
+          "RAG",
+          "Embeddings",
+          "Vector Databases",
+          "Semantic Search",
+          "Prompt Engineering",
           "Express",
           "MongoDB",
-          "Mongoose",
           "AWS S3",
           "AWS Lambda",
           "AWS SQS",
           "AWS SES",
-          "OAuth",
+          "OAuth 2.0",
           "Webhooks",
           "REST APIs",
         ],
@@ -84,17 +92,14 @@ export const workExperience: WorkExperience[] = [
         image: bolosignMobileImage,
         smallImage: bolosignMobileImage,
         description:
-          "Mobile application extending the BoloSign platform to iOS and Android users.",
+          "Cross-platform e-signature app for iOS and Android, covering PDF viewing, signature placement, and document signing.",
 
         highlights: [
-          "Built the mobile application from scratch as part of a two-engineer team.",
-          "Contributed to 50K+ downloads across iOS and Android platforms.",
-          "Implemented Firebase Authentication, push notifications, and deep linking.",
-          "Integrated RevenueCat for subscription management and in-app purchases.",
-          "Led iOS development and App Store release management.",
-          "Redesigned major user flows to improve usability and user retention.",
-          "Extended core web platform functionality to mobile devices.",
-          "Performed testing, debugging, release preparation, and production deployments.",
+          "Built and launched a cross-platform e-signature app from scratch using React Native and Expo.",
+          "Designed mobile-first interfaces for PDF viewing, signature placement, and document signing, achieving 50K+ downloads.",
+          "Integrated authentication, push notifications, and RevenueCat subscriptions.",
+          "Owned end-to-end App Store and Google Play releases, policy compliance, and review issue resolution.",
+          "Developed mobile-first document upload, PDF viewing, and signing workflows with reusable, touch-friendly components.",
         ],
         techStack: [
           "React Native",
@@ -117,16 +122,13 @@ export const workExperience: WorkExperience[] = [
         image: pdfmakerImage,
         smallImage: pdfmakerImage,
         description:
-          "Document generation platform that automates PDF creation through CRM and workflow integrations.",
+          "Acquired document generation product that automates PDF creation by mapping CRM fields to document templates.",
 
         highlights: [
-          "Built HubSpot, Pipedrive, GoHighLevel, and Zoho CRM integrations.",
+          "Automated PDF generation by mapping CRM fields to document templates across HubSpot, Pipedrive, GoHighLevel, and Zoho CRM.",
+          "Built integrations that accounted for about 20% of marketplace-driven subscriptions.",
           "Implemented OAuth authentication and CRM-triggered document generation workflows.",
-          "Built integrations responsible for approximately 20% of marketplace subscriptions.",
-          "Served 10K+ users across marketplace and direct distribution channels.",
           "Worked across frontend, backend, deployment, and maintenance workflows.",
-          "Developed API integrations for syncing customer data and triggering document generation.",
-          "Collaborated with customers and stakeholders to understand integration requirements.",
         ],
         techStack: [
           "React",
@@ -151,15 +153,15 @@ export const products: Product[] = workExperience.flatMap(
 export const workExperienceData = [
   {
     title: "Years of Experience",
-    desc: "3+",
+    desc: "3",
   },
   {
     title: "Users Served",
-    desc: "400K",
+    desc: "450K",
   },
   {
-    title: "Features Shipped",
-    desc: "200",
+    title: "Integrations Built",
+    desc: "9",
   },
   {
     title: "Mobile Downloads",

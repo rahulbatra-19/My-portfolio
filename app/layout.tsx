@@ -4,7 +4,7 @@ import "./globals.css";
 import NavBar from "@/components/Navbar";
 import Footer from "@/components/Footbar";
 import BlurBackgroundCircles from "@/components/UI/BlurBackgroundCircles";
-import { siteConfig, siteUrl } from "@/constants/site";
+import { personJsonLd, siteConfig, siteUrl } from "@/constants/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,22 +24,11 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: `${siteConfig.name} Portfolio`,
-  keywords: [
-    "Rahul Batra",
-    "Full Stack Developer",
-    "Software Engineer",
-    "React Developer",
-    "Next.js Developer",
-    "Node.js Developer",
-    "SaaS Developer",
-    "Web Developer",
-    "Frontend Engineer",
-    "Backend Engineer",
-    "Portfolio",
-  ],
+  keywords: [...siteConfig.keywords],
   authors: [{ name: siteConfig.name, url: siteUrl }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
+  category: "technology",
   alternates: {
     canonical: "/",
   },
@@ -75,6 +64,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = personJsonLd();
+
   return (
     <html
       lang="en"
@@ -85,6 +76,12 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{if(localStorage.getItem('theme')!=='light'){document.documentElement.classList.add('dark');}}catch(e){document.documentElement.classList.add('dark');}})();`,
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
       </head>
