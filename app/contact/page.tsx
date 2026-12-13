@@ -95,9 +95,9 @@ const Contact = () => {
             className="text-sm lg:text-lg text-dark/90 font-light leading-[1.4] mt-4"
             variants={fadeInUp}
           >
-            I&apos;m always interested in discussing new opportunities, SaaS
-            products, integrations, mobile applications, and interesting
-            engineering challenges.
+            I&apos;m always interested in discussing new opportunities across AI
+            engineering, LLM applications, RAG systems, SaaS products,
+            integrations, and mobile applications.
           </motion.p>
           <motion.p
             className="text-sm lg:text-lg text-dark/90 leading-[1.4] font-light mt-2"
@@ -118,7 +118,8 @@ const Contact = () => {
             variants={fadeInUp}
           >
             <span className="font-bold">Open to:</span>{" "}
-            <span className="font-bold">✓ Full Stack Engineering Roles</span>{" "}
+            <span className="font-bold">✓ AI + Full Stack Engineering Roles</span>{" "}
+            <span className="font-bold">✓ LLM, RAG & Generative AI Products</span>{" "}
             <span className="font-bold">✓ SaaS & Product Development</span>{" "}
             <span className="font-bold">✓ Mobile App Development</span>{" "}
             <span className="font-bold">
@@ -135,11 +136,11 @@ const Contact = () => {
             </p>
             <p className="flex items-center justify-start gap-2">
               <TbMapPin className="lg:text-2xl text-xl" />
-              <span>India, Delhi</span>
+              <span>Delhi NCR, India</span>
             </p>
             <p className="flex items-center justify-start gap-2">
               <TbBulb className="lg:text-2xl text-xl" />
-              <span>Full-Stack Engineer</span>
+              <span>AI + Full Stack Engineer</span>
             </p>
           </motion.div>
           <motion.p

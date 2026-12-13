@@ -6,6 +6,7 @@ import reactNative from "@/assets/Skills/ReactNative.png";
 import tailwind from "@/assets/Skills/TailwindCSS.png";
 import expo from "@/assets/Skills/expo.png";
 import javascript from "@/assets/Skills/js.png";
+import type { StaticImageData } from "next/image";
 
 // Backend & Database
 import nodejs from "@/assets/Skills/NodeJS.png";
@@ -33,7 +34,6 @@ import SES from "@/assets/Skills/SES.png";
 import githubActions from "@/assets/Skills/GitHubActions.png";
 import docker from "@/assets/Skills/docker.png";
 import aws from "@/assets/Skills/aws.png";
-
 // Integrations
 import hubspot from "@/assets/Skills/hubspot1.png";
 import onedrive from "@/assets/Skills/onedrive.png";
@@ -50,26 +50,62 @@ import dropbox from "@/assets/Skills/dropbox.png";
 import revenueCat from "@/assets/Skills/revenueCat.png";
 import appsflyer from "@/assets/Skills/appsflyer.png";
 
+import llmApis from "@/assets/Skills/llm-apis.png";
+import rag from "@/assets/Skills/rag.png";
+import vectorDatabases from "@/assets/Skills/vector-databases.png";
+import embeddings from "@/assets/Skills/embeddings.png";
+import promptEngineering from "@/assets/Skills/prompt-engineering.png";
+import vectorSimilarity from "@/assets/Skills/vector-similarity.png";
+import functionCalling from "@/assets/Skills/function-calling.png";
+import structuredOutputs from "@/assets/Skills/structured-outputs.png";
+import documentChunking from "@/assets/Skills/document-chunking.png";
+import contextManagement from "@/assets/Skills/context-management.png";
+import tokenOptimization from "@/assets/Skills/token-optimization.png";
+import python from "@/assets/Skills/python.png";
+import fastapi from "@/assets/Skills/fastapi.png";
+import redis from "@/assets/Skills/redis.png";
+import cursor from "@/assets/Skills/cursor.png";
+
+export type SkillImage = StaticImageData | string;
+
+export type Skill = {
+  name: string;
+  image?: SkillImage;
+};
+
 export const aboutData = [
   {
     title: "Years of Experience",
     desc: "3+",
   },
-  // {
-  //   title: "Completed Projects",
-  //   desc: "70",
-  // },
   {
     title: "Coding Hours",
     desc: "5K",
   },
   {
     title: "Industry Skills",
-    desc: "20",
+    desc: "30",
   },
 ];
 
-export const skillsData = [
+export const skillsData: { category: string; skills: Skill[] }[] = [
+  {
+    category: "AI & LLMs",
+    skills: [
+      { name: "LLM APIs", image: llmApis },
+      { name: "RAG", image: rag },
+      { name: "Vector Databases", image: vectorDatabases },
+      { name: "Embeddings", image: embeddings },
+      { name: "Semantic Search", image: openSearch },
+      { name: "Prompt Engineering", image: promptEngineering },
+      { name: "Vector Similarity Search", image: vectorSimilarity },
+      { name: "Function Calling", image: functionCalling },
+      { name: "Structured Outputs", image: structuredOutputs },
+      { name: "Document Chunking", image: documentChunking },
+      { name: "Context Management", image: contextManagement },
+      { name: "Token Optimization", image: tokenOptimization },
+    ],
+  },
   {
     category: "Frontend",
     skills: [
@@ -87,6 +123,8 @@ export const skillsData = [
     skills: [
       { name: "Node.js", image: nodejs },
       { name: "Express", image: express },
+      { name: "FastAPI", image: fastapi },
+      { name: "Python", image: python },
       { name: "OAuth", image: oauth },
       { name: "Webhooks", image: webhook },
     ],
@@ -98,6 +136,7 @@ export const skillsData = [
       { name: "Mongoose", image: mongoose },
       { name: "PostgreSQL", image: Postgres },
       { name: "Prisma", image: prisma },
+      { name: "Redis", image: redis },
       { name: "OpenSearch", image: openSearch },
     ],
   },
@@ -153,16 +192,17 @@ export const skillsData = [
       { name: "Git", image: git },
       { name: "GitHub", image: github },
       { name: "Postman", image: postman },
+      { name: "Cursor", image: cursor },
     ],
   },
 ];
 export const topTools = [
   { name: "React", image: react },
-  { name: "Redux Toolkit", image: reduxToolkit },
+  { name: "Next.js", image: nextjs },
   { name: "TypeScript", image: typeScript },
   { name: "Node JS", image: nodejs },
   { name: "MongoDB", image: mongodb },
-  { name: "React Native", image: reactNative },
+  { name: "OpenSearch", image: openSearch },
   { name: "AWS", image: aws },
-  { name: "Expo", image: expo },
+  { name: "React Native", image: reactNative },
 ];

@@ -22,6 +22,7 @@ import ProjectCardHome from "@/components/ProjectCardHome";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { cvUrl } from "@/constants/site";
 
 const MotionCard = ({
   children,
@@ -63,7 +64,7 @@ const Home = () => {
         <div className="flex items-center justify-center rounded-xl bg-lite aspect-square overflow-hidden">
           <Image
             src={mypicture}
-            alt="Rahul Batra"
+            alt="Rahul Batra, AI + Full Stack Engineer"
             className="w-full h-full object-cover"
           />
         </div>
@@ -75,8 +76,9 @@ const Home = () => {
             variants={fadeInUp}
             className="text-sec text-base font-light leading-5 mt-1"
           >
-            Full Stack Engineer with 3+ years of experience building SaaS
-            products, integrations, and mobile applications.
+            AI + Full Stack Engineer with 3+ years of experience building
+            production SaaS, LLM-powered features, RAG workflows, and mobile
+            applications.
           </motion.p>
         </div>
         <div className="flex gap-2 w-full">
@@ -84,7 +86,7 @@ const Home = () => {
             className="px-4 py-3 bg-primary text-white rounded-lg cursor-pointer mb-4 flex justify-center items-center gap-2"
             onClick={() =>
               window.open(
-                "https://drive.google.com/file/d/1gpxhYiZsTqVYs3QWdG1wxlNRjbDLer5b/view?usp=drive_link",
+                cvUrl,
                 "_blank",
               )
             }

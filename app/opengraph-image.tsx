@@ -35,26 +35,26 @@ export default function OpengraphImage() {
       </div>
 
       <div style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.05 }}>
-          Full Stack
+        <div style={{ fontSize: 80, fontWeight: 700, lineHeight: 1.05 }}>
+          AI + Full Stack
         </div>
         <div
           style={{
-            fontSize: 88,
+            fontSize: 80,
             fontWeight: 700,
             lineHeight: 1.05,
             color: "#6286ff",
           }}
         >
-          Software Engineer
+          Engineer
         </div>
         <div
           style={{
             display: "flex",
-            fontSize: 34,
+            fontSize: 32,
             color: "#9aa3b8",
             marginTop: 28,
-            maxWidth: 960,
+            maxWidth: 980,
             lineHeight: 1.35,
           }}
         >
@@ -67,7 +67,7 @@ export default function OpengraphImage() {
           display: "flex",
           alignItems: "center",
           gap: 16,
-          fontSize: 30,
+          fontSize: 28,
           color: "#9aa3b8",
         }}
       >
@@ -80,7 +80,7 @@ export default function OpengraphImage() {
             display: "flex",
           }}
         />
-        3+ years experience · 4+ SaaS products built
+        LLMs · RAG · Vector Search · 450K+ users
       </div>
     </div>,
     { ...size },

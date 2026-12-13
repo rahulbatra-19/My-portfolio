@@ -10,6 +10,7 @@ import {
 } from "@/components/Animation/CardAnimations";
 import AnimatedParagraph from "@/components/Animation/AnimationParagragh";
 import { skillsData } from "@/constants/aboutConsts";
+import { cvUrl } from "@/constants/site";
 import { TbDownload } from "react-icons/tb";
 import mypicture from "@/assets/MyPicture.png";
 import { useRouter } from "next/navigation";
@@ -34,7 +35,7 @@ const About = () => {
             <div className="aspect-square bg-lite/50 rounded-full overflow-hidden flex justify-center items-center">
               <Image
                 src={mypicture}
-                alt="Rahul Batra"
+                alt="Rahul Batra, AI + Full Stack Engineer"
                 fetchPriority="high"
                 className="w-full h-full rounded-full object-cover"
               />
@@ -70,14 +71,25 @@ const About = () => {
               </div>
 
               <div className="xl:text-3xl lg:text-2xl text-xl text-sec font-medium my-2">
-                <h2>Software Engineer</h2>
+                <h2>AI + Full Stack Engineer</h2>
               </div>
             </motion.div>
 
             <motion.div variants={containerVariant}>
               <AnimatedParagraph>
-                I&apos;m a Full Stack Engineer with 3+ years of experience
-                building SaaS products, integrations, and mobile applications.
+                I&apos;m an AI + Full Stack Engineer with 3+ years of experience
+                building production-grade SaaS applications, including an
+                AI-first e-signature platform serving 450K+ users.
+              </AnimatedParagraph>
+
+              <AnimatedParagraph className="mt-4">
+                I develop AI-powered features using LLMs, retrieval-augmented
+                generation (RAG), embeddings, vector databases, semantic search,
+                and prompt engineering. My work covers LLM document processing
+                for summarization, structured information extraction, and
+                automated analysis, with reliability improved through structured
+                outputs, response validation, context management, and token
+                optimization.
               </AnimatedParagraph>
 
               <AnimatedParagraph className="mt-4">
@@ -87,18 +99,18 @@ const About = () => {
                   onClick={() => window.open("https://bolosign.com", "_blank")}
                 >
                   BoloSign
-                </span>{" "}
-                , I&apos;ve worked across the entire stack, shipping 200+
-                production features, building CRM and cloud-storage
-                integrations, and contributing to products used by over 400,000
-                users. I&apos;ve also helped build a React Native application
-                from scratch that has reached 50,000+ downloads across iOS and
+                </span>
+                , I&apos;ve owned end-to-end features across React, Next.js,
+                TypeScript, Node.js, and Python. That includes AI-powered
+                document analysis, automatic field placement, spam detection, an
+                interactive PDF editor, and 9+ CRM and cloud-storage
+                integrations. I also built a React Native application from
+                scratch that has reached 50,000+ downloads across iOS and
                 Android.
               </AnimatedParagraph>
 
               <AnimatedParagraph className="mt-4">
-                To see my recent work and projects, Outside of work, I enjoy
-                building products of my own. I created{" "}
+                Outside of work, I created{" "}
                 <span
                   className="inline-block text-primary underline-offset-4 underline cursor-pointer"
                   onClick={() =>
@@ -107,13 +119,17 @@ const About = () => {
                 >
                   SheetSyncers
                 </span>
-                , a CRM-to-Google Sheets synchronization platform and Google
-                Workspace Add-on, where I handled everything from development
-                and deployment to infrastructure and customer support.
+                , an AI-powered CRM-to-Google Sheets SaaS and Google Workspace
+                Add-on with 350+ users. I later extended it with LLM workflows
+                using function calling and structured outputs for
+                natural-language CRM imports, field mapping, spreadsheet
+                analytics, and automated business insights.
               </AnimatedParagraph>
               <AnimatedParagraph className="mt-4">
-                I enjoy solving real-world problems, learning new technologies,
-                and taking products from idea to production.
+                I hold a B.Sc. (Hons.) in Computer Science from Ram Lal Anand
+                College, University of Delhi, with a 9.2 CGPA. I enjoy taking
+                AI and full stack products from system design to cloud
+                deployment.
               </AnimatedParagraph>
             </motion.div>
 
@@ -125,7 +141,7 @@ const About = () => {
                 className="px-8 py-3 bg-primary text-white rounded-lg cursor-pointer flex justify-center items-center gap-2"
                 onClick={() =>
                   window.open(
-                    "https://drive.google.com/file/d/1gpxhYiZsTqVYs3QWdG1wxlNRjbDLer5b/view?usp=drive_link",
+                    cvUrl,
                     "_blank",
                   )
                 }
@@ -187,13 +203,19 @@ const About = () => {
                     variants={fadeInLeft}
                     className=" text-center flex justify-center items-center flex-col gap-2 "
                   >
-                    <div className="aspect-square w-full bg-light rounded-xl flex justify-center items-center">
-                      <Image
-                        src={skill.image}
-                        alt={skill.name}
-                        loading="lazy"
-                        className="object-contain h-14"
-                      />
+                    <div className="aspect-square w-full bg-light rounded-xl flex justify-center items-center px-1">
+                      {skill.image ? (
+                        <Image
+                          src={skill.image}
+                          alt={skill.name}
+                          loading="lazy"
+                          className="object-contain h-14"
+                        />
+                      ) : (
+                        <span className="text-primary font-semibold text-[10px] md:text-xs text-center leading-tight">
+                          {skill.name}
+                        </span>
+                      )}
                     </div>
                     <span className="text-sec font-light md:text-xs text-[10px] leading-[1]  md:h-10 h-6 ">
                       {skill.name}
