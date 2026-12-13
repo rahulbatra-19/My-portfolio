@@ -29,6 +29,7 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError("");
     setIsSending(true);
     const endpoint = "/api/contact";
 
@@ -43,15 +44,15 @@ const Contact = () => {
 
       if (!res.ok) {
         const errorData = await res.json();
-        throw new Error(errorData.error || "Failed to submit");
+        setError(errorData.error || "Unable to send your message.");
+        return;
       }
       setIsSubmitted(true);
       setFormData({ fullName: "", email: "", message: "" });
       setError("");
 
       setTimeout(() => setIsSubmitted(false), 3000); // Auto-close modal
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch {
       setError("Something went wrong. Please try again.");
     } finally {
       setIsSending(false);
@@ -171,6 +172,7 @@ const Contact = () => {
             <input
               type="text"
               name="fullName"
+              maxLength={100}
               value={formData.fullName}
               onChange={handleChange}
               required
@@ -185,6 +187,7 @@ const Contact = () => {
             <input
               type="email"
               name="email"
+              maxLength={254}
               value={formData.email}
               onChange={handleChange}
               required
@@ -198,6 +201,7 @@ const Contact = () => {
             </label>
             <textarea
               name="message"
+              maxLength={4000}
               rows={6}
               value={formData.message}
               onChange={handleChange}
@@ -217,7 +221,7 @@ const Contact = () => {
           </motion.button>
 
           {error && (
-            <motion.p className="text-red-500 text-sm" variants={fadeInUp}>
+            <motion.p role="alert" className="text-red-500 text-sm" variants={fadeInUp}>
               {error}
             </motion.p>
           )}

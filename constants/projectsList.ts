@@ -1,24 +1,21 @@
 import sheetsyncersImage from "@/assets/Projects/sheetsyncers.jpg";
-import sheetsyncersSmallImage from "@/assets/Projects/sheetsyncers.jpg";
 export const projects = [
   {
     name: "SheetSyncers",
     url: "https://sheetsyncers.com/",
     linkLabel: "View SheetSyncers",
     image: sheetsyncersImage,
-    smallImage: sheetsyncersSmallImage,
+    smallImage: sheetsyncersImage,
     description:
-      "CRM-to-Google Sheets synchronization platform that enables businesses to import, sync, and automate data workflows directly into Google Sheets.",
+      "I built SheetSyncers so teams can sync CRM records to Google Sheets and use an AI Copilot to explore their data.",
 
     highlights: [
-      "Built and launched the entire platform independently from idea to production.",
-      "Acquired 200+ users and paying customers within the first few months of launch.",
-      "Built CRM integrations allowing users to import records directly into Google Sheets.",
-      "Implemented OAuth authentication, token management, and secure API integrations.",
-      "Handled large dataset imports with pagination, field mapping, and automated sync workflows.",
-      "Built and published a Google Workspace Marketplace Add-on using Google Apps Script and CLASP.",
-      "Designed deployment and infrastructure using AWS and GitHub Actions.",
-      "Managed product development, deployment, customer support, and ongoing maintenance as a solo founder.",
+      "Launched independently and grew the product to 300+ users, including paying customers.",
+      "Built OAuth connections for Pipedrive and GoHighLevel, with token management, paginated imports and field mapping.",
+      "Implemented a Gemini Copilot with 10 tools for spreadsheet analysis, formula generation and Pipedrive import setup.",
+      "Added expiring previews so users can review proposed cell changes before applying them.",
+      "Published a Google Workspace add-on using Apps Script and CLASP.",
+      "Set up deployments to AWS with GitHub Actions and handled customer support.",
     ],
 
     techStack: [
@@ -29,6 +26,7 @@ export const projects = [
       "MongoDB",
       "Tailwind CSS",
       "Google Sheets API",
+      "Gemini API",
       "Google Apps Script",
       "CLASP",
       "AWS",

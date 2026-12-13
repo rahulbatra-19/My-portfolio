@@ -12,12 +12,10 @@ import AnimatedParagraph from "@/components/Animation/AnimationParagragh";
 import { skillsData } from "@/constants/aboutConsts";
 import { TbDownload } from "react-icons/tb";
 import mypicture from "@/assets/MyPicture.png";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Image from "next/image";
 
 const About = () => {
-  const router = useRouter();
-
   return (
     <>
       <div className="w-full rounded-3xl bg-light p-6">
@@ -76,44 +74,23 @@ const About = () => {
 
             <motion.div variants={containerVariant}>
               <AnimatedParagraph>
-                I&apos;m a Full Stack Engineer with 3+ years of experience
-                building SaaS products, integrations, and mobile applications.
-              </AnimatedParagraph>
-
-              <AnimatedParagraph className="mt-4">
-                Since joining{" "}
-                <span
-                  className="inline-block text-primary underline-offset-4 underline cursor-pointer"
-                  onClick={() => window.open("https://bolosign.com", "_blank")}
-                >
-                  BoloSign
-                </span>{" "}
-                , I&apos;ve worked across the entire stack, shipping 200+
-                production features, building CRM and cloud-storage
-                integrations, and contributing to products used by over 400,000
-                users. I&apos;ve also helped build a React Native application
-                from scratch that has reached 50,000+ downloads across iOS and
-                Android.
-              </AnimatedParagraph>
-
-              <AnimatedParagraph className="mt-4">
-                To see my recent work and projects, Outside of work, I enjoy
-                building products of my own. I created{" "}
-                <span
-                  className="inline-block text-primary underline-offset-4 underline cursor-pointer"
-                  onClick={() =>
-                    window.open("https://sheetsyncers.com", "_blank")
-                  }
-                >
-                  SheetSyncers
-                </span>
-                , a CRM-to-Google Sheets synchronization platform and Google
-                Workspace Add-on, where I handled everything from development
-                and deployment to infrastructure and customer support.
+                I&apos;m a full stack engineer with 3+ years of experience building
+                SaaS products and mobile apps with React, TypeScript, Node.js and AWS.
               </AnimatedParagraph>
               <AnimatedParagraph className="mt-4">
-                I enjoy solving real-world problems, learning new technologies,
-                and taking products from idea to production.
+                At BoloForms, I shipped 100+ features across document workflows,
+                CRM integrations and cloud storage. I worked directly with customers
+                to automate tasks in{" "}
+                <a className="text-primary underline" href="https://bolosign.com">BoloSign</a>.
+                I also helped build its React Native app from scratch in a
+                two-engineer team. It reached 50,000+ downloads across iOS and Android.
+              </AnimatedParagraph>
+              <AnimatedParagraph className="mt-4">
+                I built{" "}
+                <a className="text-primary underline" href="https://sheetsyncers.com">SheetSyncers</a>{" "}
+                independently, from the first CRM integration to AWS deployment
+                and customer support. Its AI Copilot helps people set up Pipedrive
+                imports and spot problems in their Google Sheets data.
               </AnimatedParagraph>
             </motion.div>
 
@@ -161,6 +138,17 @@ const About = () => {
       </motion.div> */}
       <div className="w-full rounded-3xl bg-light p-6 mt-6">
         <SectionTitle bgText="My Skills" mainText="My Skills" />
+        <section className="rounded-2xl bg-lite p-6 mb-6">
+          <h3 className="text-xl font-semibold mb-2 text-dark">AI Engineering</h3>
+          <p className="text-sec leading-6">
+            I use Gemini function calling and structured outputs to turn requests
+            into validated actions. In SheetSyncers, I limited tool calls per
+            request and added a review step for spreadsheet edits.
+          </p>
+          <Link className="inline-block mt-3 text-primary underline" href="/products#copilot">
+            Read the Copilot case study →
+          </Link>
+        </section>
         <div className="grid xl:grid-cols-3 lg:grid-cols-2 grid-cols-1 gap-6">
           {skillsData.map((section) => (
             <motion.div

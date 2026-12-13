@@ -9,10 +9,10 @@ export const siteUrl =
 
 export const siteConfig = {
   name: "Rahul Batra",
-  title: "Rahul Batra - Full Stack Software Engineer",
+  title: "Rahul Batra | Full Stack Software Engineer & Applied AI",
   description:
-    "Rahul Batra is a Full Stack Engineer with 3+ years of experience building SaaS products, integrations, and mobile applications with React, Next.js, and Node.js.",
+    "Rahul Batra builds SaaS and mobile applications with React, TypeScript, Node.js and AWS. Explore SheetSyncers, its AI Copilot and his work at BoloForms.",
   shortDescription:
-    "Full Stack Software Engineer building SaaS products, integrations, and mobile apps with React, Next.js, and Node.js.",
+    "SaaS, applied AI and mobile apps. Creator of SheetSyncers.",
   twitter: "@Rahul_batra_dev",
 } as const;

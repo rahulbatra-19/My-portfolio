@@ -32,12 +32,12 @@ export const workExperience: WorkExperience[] = [
     location: "Remote",
 
     overview:
-      "Working across web, mobile, integrations, and cloud infrastructure to build SaaS products serving hundreds of thousands of users.",
+      "Built document workflows, CRM integrations and mobile features for BoloSign and other BoloForms products.",
 
     achievements: [
       "Delivered 100+ production features and integrations.",
       "Contributed to scaling products from 50K to 400K+ users.",
-      "Contributed during growth from $120K ARR to $1M+ ARR.",
+      "Connected CRM and storage APIs using OAuth and webhooks.",
       "Worked directly with customers to build custom workflow solutions.",
     ],
 
@@ -159,7 +159,7 @@ export const workExperienceData = [
   },
   {
     title: "Features Shipped",
-    desc: "200",
+    desc: "100",
   },
   {
     title: "Mobile Downloads",
