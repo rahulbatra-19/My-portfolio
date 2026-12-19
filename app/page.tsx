@@ -22,7 +22,7 @@ import ProjectCardHome from "@/components/ProjectCardHome";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { cvUrl } from "@/constants/site";
+import { openOrDownloadCv } from "@/lib/openCv";
 
 const MotionCard = ({
   children,
@@ -84,12 +84,7 @@ const Home = () => {
         <div className="flex gap-2 w-full">
           <button
             className="px-4 py-3 bg-primary text-white rounded-lg cursor-pointer mb-4 flex justify-center items-center gap-2"
-            onClick={() =>
-              window.open(
-                cvUrl,
-                "_blank",
-              )
-            }
+            onClick={openOrDownloadCv}
           >
             Download CV
             <TbDownload className="text-xl" />
