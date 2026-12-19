@@ -8,14 +8,14 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const colors = {
-  page: "#0e1117",
-  card: "#171b22",
-  cardInner: "#232936",
-  text: "#e8eaf0",
-  muted: "#9aa3b8",
-  primary: "#6286ff",
-  warn: "#ffc857",
-  border: "rgba(154, 163, 184, 0.18)",
+  page: "#0c0b09",
+  card: "#14120f",
+  cardInner: "#1d1a16",
+  text: "#f4eee4",
+  muted: "#b3aa9c",
+  primary: "#e08a4c",
+  warn: "#e08a4c",
+  border: "rgba(244, 238, 228, 0.14)",
 };
 
 const stats = [
@@ -58,7 +58,7 @@ export default async function OpengraphImage() {
             width: 520,
             height: 520,
             borderRadius: "50%",
-            background: "rgba(98, 134, 255, 0.22)",
+            background: "rgba(224, 138, 76, 0.18)",
             display: "flex",
           }}
         />
@@ -70,7 +70,7 @@ export default async function OpengraphImage() {
             width: 560,
             height: 560,
             borderRadius: "50%",
-            background: "rgba(35, 41, 54, 0.9)",
+            background: "rgba(29, 26, 22, 0.9)",
             display: "flex",
           }}
         />
@@ -82,7 +82,7 @@ export default async function OpengraphImage() {
             width: 280,
             height: 280,
             borderRadius: "50%",
-            background: "rgba(98, 134, 255, 0.1)",
+            background: "rgba(224, 138, 76, 0.08)",
             display: "flex",
           }}
         />
@@ -258,11 +258,11 @@ export default async function OpengraphImage() {
                 borderRadius: 9999,
                 fontSize: 15,
                 fontWeight: 500,
-                background: i === 0 ? "rgba(98, 134, 255, 0.15)" : colors.cardInner,
+                background: i === 0 ? "rgba(224, 138, 76, 0.15)" : colors.cardInner,
                 color: i === 0 ? colors.primary : colors.text,
                 border:
                   i === 0
-                    ? `1px solid rgba(98, 134, 255, 0.35)`
+                    ? `1px solid rgba(224, 138, 76, 0.35)`
                     : `1px solid ${colors.border}`,
               }}
             >

@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Instrument_Serif, Outfit } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/components/Navbar";
 import Footer from "@/components/Footbar";
-import BlurBackgroundCircles from "@/components/UI/BlurBackgroundCircles";
 import { personJsonLd, siteConfig, siteUrl } from "@/constants/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const outfit = Outfit({
   subsets: ["latin"],
+  variable: "--font-outfit",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const instrument = Instrument_Serif({
   subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -70,7 +73,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${outfit.variable} ${instrument.variable} h-full antialiased`}
     >
       <head>
         <script
@@ -87,11 +90,10 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-page text-dark">
         <NavBar />
-        <div className="mx-auto max-w-[1280px] px-4 lg:pt-8 pt-2 mt-20">
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-5 pb-10 pt-24 md:px-10 md:pt-28">
           {children}
-        </div>
+        </main>
         <Footer />
-        <BlurBackgroundCircles />
       </body>
     </html>
   );
