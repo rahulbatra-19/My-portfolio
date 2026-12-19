@@ -9,7 +9,8 @@ export const siteUrl =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000");
 
-export const cvUrl = "/Rahul_Batra_Full_Stack_AI_Engineer.pdf";
+export const cvUrl = "/RahulBatra_FullStack_Engineer_AI_Automations.pdf";
+export const cvFileName = "RahulBatra_FullStack_Engineer_AI_Automations.pdf";
 
 export const siteConfig = {
   name: "Rahul Batra",

@@ -10,7 +10,7 @@ import {
 } from "@/components/Animation/CardAnimations";
 import AnimatedParagraph from "@/components/Animation/AnimationParagragh";
 import { skillsData } from "@/constants/aboutConsts";
-import { cvUrl } from "@/constants/site";
+import { openOrDownloadCv } from "@/lib/openCv";
 import { TbDownload } from "react-icons/tb";
 import mypicture from "@/assets/MyPicture.png";
 import { useRouter } from "next/navigation";
@@ -139,12 +139,7 @@ const About = () => {
             >
               <button
                 className="px-8 py-3 bg-primary text-white rounded-lg cursor-pointer flex justify-center items-center gap-2"
-                onClick={() =>
-                  window.open(
-                    cvUrl,
-                    "_blank",
-                  )
-                }
+                onClick={openOrDownloadCv}
               >
                 Download CV
                 <TbDownload className="text-xl" />
