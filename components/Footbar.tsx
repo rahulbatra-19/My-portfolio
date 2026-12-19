@@ -1,27 +1,16 @@
+import Link from "next/link";
 import socialLinks from "@/constants/socialConsts";
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <div className="w-full py-8   mt-12 flex flex-col items-center  gap-4 ">
-      <p className="text-dark font-light">
-        Rahul Batra · AI + Full Stack Engineer © All rights reserved.
-      </p>
-      <div className="flex justify-center items-center gap-2">
-        {socialLinks.map((link) => {
-          return (
-            <a
-              href={link.link}
-              target="_blank"
-              key={link.link}
-              className="flex justify-center items-center  rounded-lg p-2"
-            >
-              <link.icon size={24} className="text-dark" />
-            </a>
-          );
-        })}
+    <footer className="engineering-footer">
+      <Link className="engineering-brand" href="/"><span className="engineering-monogram" aria-hidden="true">rb<span>.</span></span>Rahul Batra</Link>
+      <p>Full Stack Engineer · AI &amp; Automation</p>
+      <div className="engineering-footer-socials">
+        {socialLinks.map(({ link, icon: Icon }) => (
+          <a href={link} key={link} target="_blank" rel="noopener noreferrer" aria-label={new URL(link).hostname} title={new URL(link).hostname}><Icon size={20} /></a>
+        ))}
       </div>
-    </div>
+    </footer>
   );
-};
-
-export default Footer;
+}
