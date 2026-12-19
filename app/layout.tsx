@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./portfolio.css";
 import NavBar from "@/components/Navbar";
 import Footer from "@/components/Footbar";
-import BlurBackgroundCircles from "@/components/UI/BlurBackgroundCircles";
 import { personJsonLd, siteConfig, siteUrl } from "@/constants/site";
 
 const geistSans = Geist({
@@ -86,12 +86,12 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-page text-dark">
+        <a className="portfolio-skip" href="#main-content">Skip to content</a>
         <NavBar />
-        <div className="mx-auto max-w-[1280px] px-4 lg:pt-8 pt-2 mt-20">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-8 lg:pt-8 pt-4 mt-20 flex-1" id="main-content">
           {children}
         </div>
         <Footer />
-        <BlurBackgroundCircles />
       </body>
     </html>
   );
