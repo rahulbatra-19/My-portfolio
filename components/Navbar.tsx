@@ -1,200 +1,142 @@
 "use client";
-import { motion, AnimatePresence, type Variants } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { TbMenu2, TbX } from "react-icons/tb";
 import { useEffect, useState } from "react";
 import {
   fadeInItem,
   mobileMenuVariant,
-  overlayVariant,
   staggerChildren,
 } from "@/components/Animation/CardAnimations";
-import { useRouter } from "next/navigation";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import ThemeToggle from "@/components/ThemeToggle";
 
+const navItems = [
+  { path: "/", label: "Home", index: "01" },
+  { path: "/about", label: "About", index: "02" },
+  { path: "/experience", label: "Experience", index: "03" },
+  { path: "/products", label: "Products", index: "04" },
+  { path: "/contact", label: "Contact", index: "05" },
+];
+
 const NavBar = () => {
-  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
-  const navItems = [
-    { path: "/", label: "Home" },
-    { path: "/about", label: "About" },
-    { path: "/experience", label: "Experience" },
-    { path: "/products", label: "Products" },
-    { path: "/contact", label: "Contact" },
-  ];
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 0);
+      setScrolled(window.scrollY > 8);
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  return (
-    <div
-      className={`lg:flex w-full fixed top-0 left-0 ${
-        scrolled ? "bg-light " : "bg-transparent"
-      }  z-50`}
-      style={
-        scrolled ? { boxShadow: "0 4px 12px 10px rgba(0, 0, 0, 0.04)" } : {}
-      }
-    >
-      <div className="flex justify-between items-center max-w-[1280px] mx-auto w-full h-20 px-4">
-        <div
-          className="text-primary text-[32px] cursor-pointer"
-          onClick={() => router.push("/")}
-        >
-          Rahul<span className="font-bold">Batra</span>
-        </div>
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
 
-        {/* Desktop Nav */}
-        <nav className="lg:flex hidden gap-8 text-dark items-center">
-          {navItems.map(({ path, label }) => {
+  return (
+    <header
+      className={`fixed top-0 left-0 z-50 w-full transition-colors duration-300 ${
+        scrolled || isOpen
+          ? "bg-page/90 backdrop-blur-md border-b border-[var(--line)]"
+          : "bg-transparent"
+      }`}
+    >
+      <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between px-5 md:px-10">
+        <Link href="/" className="group flex items-baseline gap-3">
+          <span className="font-display text-[28px] leading-none tracking-tight">
+            Rahul Batra
+          </span>
+          <span className="hidden text-[10px] uppercase tracking-[0.24em] text-sec sm:inline">
+            Studio
+          </span>
+        </Link>
+
+        <nav className="hidden items-center gap-8 lg:flex">
+          {navItems.map(({ path, label, index }) => {
             const isActive = pathname === path;
             return (
-              <Link href={path} key={path} className="relative block">
-                <div
-                  className={`flex items-center gap-3 py-2 text-xl font-medium rounded cursor-pointer  ${
-                    isActive ? "text-dark" : "text-dark/65 hover:text-dark/80"
+              <Link href={path} key={path} className="group flex items-baseline gap-2">
+                <span className="text-[10px] tracking-[0.18em] text-sec">
+                  {index}
+                </span>
+                <span
+                  className={`text-sm tracking-wide transition-colors ${
+                    isActive ? "text-dark" : "text-dark/55 group-hover:text-dark"
                   }`}
                 >
                   {label}
-                </div>
-                {isActive && (
-                  <motion.div
-                    layoutId="underline"
-                    className="absolute left-0 -bottom-2 w-10 h-[6px] bg-primary rounded-full"
-                    transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                  />
-                )}
+                </span>
               </Link>
             );
           })}
-          <ThemeToggle className="text-2xl h-10 w-10 border border-lite hover:border-dark/20" />
-          <button
-            className="bg-dark text-light px-10 py-2.5 rounded-lg text-base hover:cursor-pointer"
-            onClick={() => router.push("/contact")}
+          <ThemeToggle />
+          <Link
+            href="/contact"
+            className="rounded-full bg-dark px-5 py-2.5 text-xs uppercase tracking-[0.18em] text-page transition-opacity hover:opacity-80"
           >
             Let&apos;s Talk
-          </button>
+          </Link>
         </nav>
 
-        {/* Mobile Icon */}
-        <div className="lg:hidden flex items-center gap-2">
-          <ThemeToggle className="bg-light h-12 w-12 text-2xl border border-lite" />
-          <div
-            className="bg-light h-12 w-12 flex justify-center items-center rounded-lg text-3xl cursor-pointer border border-lite"
-            onClick={() => setIsOpen(true)}
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] text-xl cursor-pointer"
+            onClick={() => setIsOpen((open) => !open)}
           >
-            <TbMenu2 />
-          </div>
+            {isOpen ? <TbX /> : <TbMenu2 />}
+          </button>
         </div>
+      </div>
 
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {isOpen && (
-            <>
-              {/* Overlay */}
-              <motion.div
-                className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm"
-                variants={overlayVariant}
-                initial="hidden"
-                animate="show"
-                exit="exit"
-                onClick={() => setIsOpen(false)}
-              />
-
-              {/* Sliding Panel */}
-              <motion.div
-                className="lg:hidden block w-full h-dvh bg-light fixed top-0 left-0 z-50"
-                variants={mobileMenuVariant as Variants}
-                initial="hidden"
-                animate="show"
-                exit="exit"
-              >
-                <div className="flex justify-between items-center max-w-[1280px] mx-auto w-full h-20 px-4">
-                  <div
-                    className="text-primary text-[32px] cursor-pointer"
-                    onClick={() => {
-                      setIsOpen(false);
-                      router.push("/");
-                    }}
-                  >
-                    Rahul<span className="font-bold">Batra</span>
-                  </div>
-                  <div className="lg:hidden flex items-center gap-2">
-                    <ThemeToggle className="bg-lite rounded-full h-12 w-12 text-2xl" />
-                    <div
-                      className="bg-lite rounded-full h-12 w-12 flex justify-center items-center text-2xl cursor-pointer"
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            className="lg:hidden border-t border-[var(--line)] bg-page px-5 pb-10 pt-8"
+            variants={mobileMenuVariant}
+            initial="hidden"
+            animate="show"
+            exit="exit"
+          >
+            <motion.nav
+              className="flex flex-col gap-5"
+              variants={staggerChildren}
+              initial="hidden"
+              animate="show"
+            >
+              {navItems.map(({ path, label, index }) => {
+                const isActive = pathname === path;
+                return (
+                  <motion.div key={path} variants={fadeInItem}>
+                    <Link
+                      href={path}
+                      className="flex items-baseline justify-between border-b border-[var(--line)] pb-4"
                       onClick={() => setIsOpen(false)}
                     >
-                      <TbX />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Mobile Nav Items */}
-                <motion.nav
-                  className="flex flex-col gap-2 text-dark items-start px-6 py-2"
-                  variants={staggerChildren}
-                  initial="hidden"
-                  animate="show"
-                >
-                  {navItems.map(({ path, label }) => {
-                    const isActive = pathname === path;
-                    return (
-                      <motion.div key={path} variants={fadeInItem}>
-                        <Link
-                          href={path}
-                          className="relative block"
-                          onClick={() => setIsOpen(false)}
-                        >
-                          <div
-                            className={`flex items-center gap-3 py-2 text-3xl font-light rounded cursor-pointer ${
-                              isActive ? "text-dark" : "text-sec"
-                            }`}
-                          >
-                            {label}
-                          </div>
-                          {isActive && (
-                            <motion.div
-                              layoutId="underline"
-                              className="absolute left-0 -bottom-1 w-10 h-[6px] bg-primary rounded-full"
-                              transition={{
-                                type: "spring",
-                                stiffness: 500,
-                                damping: 30,
-                              }}
-                            />
-                          )}
-                        </Link>
-                      </motion.div>
-                    );
-                  })}
-
-                  <motion.div variants={fadeInItem} className="w-full">
-                    <button
-                      className="w-full bg-dark text-light px-10 py-3.5 rounded-lg text-base hover:cursor-pointer mt-8"
-                      onClick={() => {
-                        setIsOpen(false);
-                        router.push("/contact");
-                      }}
-                    >
-                      Let&apos;s Talk
-                    </button>
+                      <span className="font-display text-4xl">{label}</span>
+                      <span
+                        className={`text-xs tracking-[0.2em] ${
+                          isActive ? "text-primary" : "text-sec"
+                        }`}
+                      >
+                        {index}
+                      </span>
+                    </Link>
                   </motion.div>
-                </motion.nav>
-              </motion.div>
-            </>
-          )}
-        </AnimatePresence>
-      </div>
-    </div>
+                );
+              })}
+            </motion.nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 };
 

@@ -5,17 +5,13 @@ import { TbMoon, TbSun } from "react-icons/tb";
 type Theme = "light" | "dark";
 
 const ThemeToggle = ({ className = "" }: { className?: string }) => {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const isDark = document.documentElement.classList.contains("dark");
-    setTimeout(() => {
-      setTheme(isDark ? "dark" : "light");
-    }, 100);
-    setTimeout(() => {
-      setMounted(true);
-    }, 100);
+    setTheme(isDark ? "dark" : "light");
+    setMounted(true);
   }, []);
 
   const toggle = () => {
@@ -33,9 +29,8 @@ const ThemeToggle = ({ className = "" }: { className?: string }) => {
       aria-label="Toggle theme"
       title="Toggle theme"
       onClick={toggle}
-      className={`flex items-center justify-center rounded-lg cursor-pointer text-dark/65 hover:text-dark transition-colors ${className}`}
+      className={`flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] text-dark/70 transition-colors hover:text-dark cursor-pointer ${className}`}
     >
-      {/* Avoid hydration mismatch: render the moon until mounted */}
       {mounted && theme === "dark" ? <TbSun /> : <TbMoon />}
     </button>
   );

@@ -4,20 +4,19 @@ import { motion } from "framer-motion";
 import ProductCard from "@/components/ProductCard";
 import SectionTitle from "@/components/UI/SectionTitle";
 import { products } from "@/constants/workExperience";
-import {
-  containerVariant,
-  fadeIn,
-} from "@/components/Animation/CardAnimations";
+import { fadeIn } from "@/components/Animation/CardAnimations";
 import { projects } from "@/constants/projectsList";
 
 const Products = () => {
   const allProducts = [...projects, ...products];
   return (
-    <div className="w-full rounded-3xl bg-light p-6">
-      <SectionTitle bgText="Products" mainText="Products" />
+    <div>
+      <SectionTitle bgText="Selected work" mainText="Products" index="04" />
       <motion.p
-        className="text-sec lg:text-xl text-sm font-light mb-4"
+        className="mb-8 max-w-3xl text-lg leading-8 text-sec"
         variants={fadeIn}
+        initial="hidden"
+        animate="show"
       >
         Products I&apos;ve built and contributed to, spanning AI-first
         e-signature workflows, LLM-powered document processing, AI-assisted CRM
@@ -25,14 +24,11 @@ const Products = () => {
         thousands of users.
       </motion.p>
 
-      <motion.div
-        className="grid lg:grid-cols-2 grid-cols-1 gap-4"
-        variants={containerVariant}
-      >
+      <div>
         {allProducts.map((product, index) => (
           <ProductCard product={product} index={index} key={product.name} />
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 };

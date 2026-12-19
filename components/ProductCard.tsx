@@ -1,21 +1,9 @@
 "use client";
 import { useRef, useState } from "react";
-import {
-  TbZoomIn,
-  TbZoomOut,
-  TbRestore,
-  TbX,
-  TbArrowElbowRight,
-} from "react-icons/tb";
-import SmallSectionTitle from "@/components/UI/SmallSectionTitle";
+import { TbZoomIn, TbZoomOut, TbRestore, TbX } from "react-icons/tb";
 import { useIsMobile } from "@/components/Hooks/useIsMobile";
 import { motion } from "framer-motion";
-import {
-  containerVariant,
-  fadeIn,
-  fadeInLeft,
-  fadeInUp,
-} from "@/components/Animation/CardAnimations";
+import { fadeInUp } from "@/components/Animation/CardAnimations";
 import Image from "next/image";
 import type { Product } from "@/constants/workExperience";
 
@@ -42,40 +30,40 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
   return (
     <>
       {isModalOpen && product.image && (
-        <div className="fixed inset-0 z-50 bg-lite/50 bg-opacity-80 backdrop-blur-sm flex justify-center items-center cursor-zoom-out overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-page/80 backdrop-blur-sm">
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full h-full flex justify-center items-center"
+            className="relative flex h-full w-full items-center justify-center"
           >
-            <div className="absolute bottom-4 left-0 gap-2 z-10 flex justify-center items-center w-full">
-              <div className=" bg-light border-2 border-dark/10 flex justify-center items-center gap h-12 p-1 rounded-full gap-1">
+            <div className="absolute bottom-4 left-0 z-10 flex w-full items-center justify-center gap-2">
+              <div className="flex h-12 items-center gap-1 rounded-full border border-[var(--line)] bg-light p-1">
                 <button
                   onClick={() => {
                     setZoom(1);
                     setTranslate({ x: 0, y: 0 });
                   }}
-                  className="bg-lite text-dark flex justify-center items-center text-xl w-10 h-10 rounded-full cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-lite text-dark cursor-pointer"
                 >
                   <TbRestore />
                 </button>
                 <button
                   onClick={() => setZoom((z) => Math.max(z - 0.25, 0.5))}
-                  className="bg-lite text-dark flex justify-center items-center text-xl w-10 h-10 rounded-full cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-lite text-dark cursor-pointer"
                 >
                   <TbZoomOut />
                 </button>
-                <span className=" text-dark flex justify-center items-center text-base w-auto h-10 px-2">
+                <span className="flex h-10 items-center px-2 text-base text-dark">
                   {(zoom * 100).toFixed(0)}%
                 </span>
                 <button
                   onClick={() => setZoom((z) => Math.min(z + 0.25, 3))}
-                  className="bg-lite text-dark flex justify-center items-center text-xl w-10 h-10 rounded-full cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-lite text-dark cursor-pointer"
                 >
                   <TbZoomIn />
                 </button>
                 <button
                   onClick={resetZoomAndClose}
-                  className="bg-lite text-dark flex justify-center items-center text-xl w-10 h-10 rounded-full cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-lite text-dark cursor-pointer"
                 >
                   <TbX />
                 </button>
@@ -116,7 +104,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
                 startPos.current = { x: touch.clientX, y: touch.clientY };
               }}
               onTouchEnd={() => setIsDragging(false)}
-              className="cursor-grab active:cursor-grabbing w-full h-full flex justify-center items-center overflow-hidden"
+              className="flex h-full w-full cursor-grab items-center justify-center overflow-hidden active:cursor-grabbing"
               style={{ userSelect: "none" }}
             >
               <Image
@@ -130,105 +118,82 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
                     ? "none"
                     : "transform 0.2s ease-in-out",
                 }}
-                className="max-w-none max-h-none object-contain rounded-2xl pointer-events-none"
+                className="pointer-events-none max-h-none max-w-none object-contain"
               />
             </div>
           </div>
         </div>
       )}
 
-      <motion.div
-        variants={fadeIn}
+      <motion.article
+        variants={fadeInUp}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, amount: 0.1 }}
-        className="flex flex-col justify-between"
-        key={product.name}
+        viewport={{ once: true, amount: 0.12 }}
+        className="border-t border-[var(--line)] py-12"
       >
-        <motion.div
-          initial="hidden"
-          whileInView={"show"}
-          viewport={{ once: true, amount: 0.1 }}
-          variants={containerVariant}
-        >
-          <SmallSectionTitle
-            bgText={`Product ${index + 1}`}
-            mainText={`Product ${index + 1}`}
-          />
-          <motion.div
-            variants={fadeIn}
-            className="w-full lg:rounded-3xl rounded-lg overflow-hidden border-lite bg-lite lg:border-8 border-2 flex justify-center items-center aspect-video"
-          >
-            {product.smallImage ? (
-              <Image
-                onClick={() => product.image && setIsModalOpen(true)}
-                src={product.smallImage || ""}
-                alt={product.name}
-                loading="lazy"
-                className="w-full hover:scale-110 cursor-zoom-in transition-all duration-300 ease-in-out aspect-video object-fill object-center"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-lite to-primary/10">
-                <span className="text-primary font-semibold lg:text-2xl text-lg text-center px-4">
-                  {product.name}
-                </span>
-              </div>
-            )}
-          </motion.div>
-          <motion.h1
-            variants={fadeInUp}
-            className="xl:text-4xl lg:text-2xl text-xl text-dark font-bold mb-2 mt-4"
-          >
-            {product.name}
-          </motion.h1>
-          <motion.div
-            initial="hidden"
-            whileInView={"show"}
-            viewport={{ once: true, amount: 0.1 }}
-            variants={containerVariant}
-            className="flex justify-start items-center gap-x-2 gap-y-2 flex-wrap mt-2 mb-2"
-          >
-            {product.techStack.map((tech) => (
-              <motion.span
-                variants={fadeInLeft}
-                key={tech}
-                className="px-4 py-1 bg-lite rounded-lg lg:text-sm text-xs text-dark border-dark/20 "
-              >
-                {tech}
-              </motion.span>
-            ))}
-          </motion.div>
-          <motion.p
-            variants={fadeInUp}
-            className="xl:text-xl lg:text-lg text-base text-sec font-extralight mt-4 mb-2 leading-[1.4]"
-          >
-            {product.description}
-          </motion.p>
-          <motion.ul
-            variants={fadeInUp}
-            className="lg:list-disc list-none lg:pl-5 pl-1 xl:text-base text-sm text-sec font-light space-y-1"
-          >
-            {product.highlights.map((item, i) => (
-              <li key={i} className="lg:mt-1 mt-2">
-                {item}
-              </li>
-            ))}
-          </motion.ul>
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.24em] text-sec">
+              Product {String(index + 1).padStart(2, "0")}
+            </p>
+            <h2 className="font-display mt-3 text-4xl md:text-6xl">
+              {product.name}
+            </h2>
+          </div>
           {product.url && (
-            <div className="mt-4 mb-2">
-              <a
-                href={product.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex justify-center items-center lg:gap-2 gap-1 bg-primary/90 hover:bg-primary text-white lg:px-6 px-4 py-2.5 rounded-lg cursor-pointer transition-all duration-300 ease-in-out"
-              >
-                {product.linkLabel ?? "Visit Site"}
-                <TbArrowElbowRight className="text-xl" />
-              </a>
+            <a
+              href={product.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs uppercase tracking-[0.18em] text-primary"
+            >
+              {product.linkLabel ?? "Visit Site"} →
+            </a>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => product.image && setIsModalOpen(true)}
+          className="relative mb-8 block aspect-[16/9] w-full overflow-hidden bg-lite cursor-zoom-in"
+        >
+          {product.smallImage || product.image ? (
+            <Image
+              src={product.smallImage || product.image || ""}
+              alt={product.name}
+              fill
+              sizes="100vw"
+              className="object-cover"
+            />
+          ) : (
+            <div className="flex h-full items-center justify-center">
+              <span className="font-display text-4xl">{product.name}</span>
             </div>
           )}
-        </motion.div>
-      </motion.div>
+        </button>
+
+        <div className="grid gap-10 lg:grid-cols-12">
+          <p className="text-lg leading-8 text-sec lg:col-span-5">
+            {product.description}
+          </p>
+          <div className="lg:col-span-7">
+            <ul className="space-y-4">
+              {product.highlights.map((item) => (
+                <li
+                  key={item}
+                  className="border-t border-[var(--line)] pt-4 text-sm leading-7 text-sec md:text-base"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-xs uppercase tracking-[0.16em] text-sec">
+              {product.techStack.join("  ·  ")}
+            </p>
+          </div>
+        </div>
+      </motion.article>
     </>
   );
 };

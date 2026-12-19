@@ -14,8 +14,8 @@ const AnimatedParagraph = ({
   return (
     <motion.div
       variants={fadeInUp}
-      transition={{ delay: delay }}
-      className={`xl:text-xl lg:text-lg text-base text-sec font-extralight ${className}`}
+      transition={{ delay }}
+      className={`text-base leading-7 text-sec md:text-lg ${className}`}
     >
       {children}
     </motion.div>

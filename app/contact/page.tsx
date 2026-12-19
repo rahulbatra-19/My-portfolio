@@ -3,13 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import SectionTitle from "@/components/UI/SectionTitle";
-import {
-  containerVariant,
-  fadeIn,
-  fadeInUp,
-} from "@/components/Animation/CardAnimations";
-import { TbBulb, TbMail, TbMapPin, TbMessage } from "react-icons/tb";
+import { fadeInUp } from "@/components/Animation/CardAnimations";
 import ShrinkingBar from "@/components/UI/ShrinkingBar";
+
 const Contact = () => {
   const [formData, setFormData] = useState({
     fullName: "",
@@ -49,7 +45,7 @@ const Contact = () => {
       setFormData({ fullName: "", email: "", message: "" });
       setError("");
 
-      setTimeout(() => setIsSubmitted(false), 3000); // Auto-close modal
+      setTimeout(() => setIsSubmitted(false), 3000);
     } catch (error) {
       console.error("Error submitting form:", error);
       setError("Something went wrong. Please try again.");
@@ -75,98 +71,71 @@ const Contact = () => {
   }, []);
 
   return (
-    <div className="w-full rounded-3xl bg-light p-6 pb-8">
-      <SectionTitle bgText="Contact" mainText="Contact" />
-      <motion.div
-        variants={containerVariant}
-        initial="hidden"
-        animate="show"
-        className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8"
-      >
-        {/* Left Side - Info Section */}
+    <div>
+      <SectionTitle bgText="Connect" mainText="Contact" index="05" />
+      <div className="grid gap-16 lg:grid-cols-12">
         <motion.div
-          className="flex flex-col justify-start rounded-xl lg:bg-lite/50 bg-light lg:p-6 p-0"
-          variants={containerVariant}
+          className="lg:col-span-5"
+          initial="hidden"
+          animate="show"
+          variants={fadeInUp}
         >
-          <h2 className="text-3xl font-bold">
-            Let&apos;s build Something Great Together
+          <h2 className="font-display text-4xl leading-[0.95] md:text-6xl">
+            Let&apos;s build something considered.
           </h2>
-          <motion.p
-            className="text-sm lg:text-lg text-dark/90 font-light leading-[1.4] mt-4"
-            variants={fadeInUp}
-          >
+          <p className="mt-6 text-lg leading-8 text-sec">
             I&apos;m always interested in discussing new opportunities across AI
             engineering, LLM applications, RAG systems, SaaS products,
             integrations, and mobile applications.
-          </motion.p>
-          <motion.p
-            className="text-sm lg:text-lg text-dark/90 leading-[1.4] font-light mt-2"
-            variants={fadeInUp}
-          >
+          </p>
+          <p className="mt-4 text-sec">
             Whether you have a role, project, or just want to connect, feel free
             to reach out.
-          </motion.p>
-          <motion.p
-            className="text-sm lg:text-lg text-dark/90 leading-[1.4] font-light mt-2"
-            variants={fadeInUp}
-          >
-            If you&apos;re hiring, building something interesting, or simply
-            want to chat about technology, I&apos;d love to hear from you.
-          </motion.p>
-          <motion.p
-            className="text-sm lg:text-lg text-dark/80 leading-[1.4] font-light mt-2 flex flex-col gap-1"
-            variants={fadeInUp}
-          >
-            <span className="font-bold">Open to:</span>{" "}
-            <span className="font-bold">✓ AI + Full Stack Engineering Roles</span>{" "}
-            <span className="font-bold">✓ LLM, RAG & Generative AI Products</span>{" "}
-            <span className="font-bold">✓ SaaS & Product Development</span>{" "}
-            <span className="font-bold">✓ Mobile App Development</span>{" "}
-            <span className="font-bold">
-              ✓ Contract & Freelance Opportunities
-            </span>
-          </motion.p>
-          <motion.div
-            className="text-sm lg:text-lg text-dark  space-y-2 my-3"
-            variants={fadeInUp}
-          >
-            <p className="flex items-center justify-start gap-2">
-              <TbMail className="lg:text-2xl text-xl" />
-              <span>rahul@sheetsyncers.com</span>
+          </p>
+
+          <div className="mt-10 space-y-3 text-sm">
+            <p>
+              <span className="text-sec">Email</span>
+              <br />
+              <a href="mailto:rahul@sheetsyncers.com" className="text-lg">
+                rahul@sheetsyncers.com
+              </a>
             </p>
-            <p className="flex items-center justify-start gap-2">
-              <TbMapPin className="lg:text-2xl text-xl" />
-              <span>Delhi NCR, India</span>
+            <p>
+              <span className="text-sec">Location</span>
+              <br />
+              Delhi NCR, India
             </p>
-            <p className="flex items-center justify-start gap-2">
-              <TbBulb className="lg:text-2xl text-xl" />
-              <span>AI + Full Stack Engineer</span>
+            <p>
+              <span className="text-sec">Practice</span>
+              <br />
+              AI + Full Stack Engineer
             </p>
-          </motion.div>
-          <motion.p
-            className="text-sm lg:text-lg text-dark/80 mt-2 leading-[1.4] font-light"
-            variants={fadeInUp}
-          >
-            I typically respond within 24–48 hours. If it&apos;s something
-            urgent or time-sensitive, just mention that in the message.
-          </motion.p>
-          <motion.p
-            className="text-xs lg:text-sm text-primary mt-2"
-            variants={fadeIn}
-          >
-            — Rahul Batra
-          </motion.p>
+          </div>
+
+          <div className="mt-10 border-t border-[var(--line)] pt-6">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-sec">
+              Open to
+            </p>
+            <ul className="mt-4 space-y-2 text-sm text-sec">
+              <li>AI + Full Stack Engineering Roles</li>
+              <li>LLM, RAG & Generative AI Products</li>
+              <li>SaaS & Product Development</li>
+              <li>Mobile App Development</li>
+              <li>Contract & Freelance Opportunities</li>
+            </ul>
+          </div>
         </motion.div>
 
-        {/* Right Side - Form */}
         <motion.form
           onSubmit={handleSubmit}
-          className="space-y-4"
-          variants={containerVariant}
+          className="space-y-8 lg:col-span-7"
+          initial="hidden"
+          animate="show"
+          variants={fadeInUp}
         >
-          <h2 className="text-3xl font-bold">Get In Touch</h2>
-          <motion.div variants={fadeInUp}>
-            <label className="block lg:text-lg text-sm font-light  text-sec/80">
+          <div>
+            <label className="block text-[11px] uppercase tracking-[0.2em] text-sec">
               Full Name *
             </label>
             <input
@@ -175,12 +144,12 @@ const Contact = () => {
               value={formData.fullName}
               onChange={handleChange}
               required
-              className="mt-1 px-4 py-3 w-full border border-sec/30 rounded-xl outline-none focus:border-sec/80 tracking-wide lg:text-lg text-base font-medium"
+              className="mt-3 w-full border-0 border-b border-[var(--line)] bg-transparent py-3 text-lg outline-none focus:border-primary"
             />
-          </motion.div>
+          </div>
 
-          <motion.div variants={fadeInUp}>
-            <label className="block lg:text-lg text-sm font-light text-sec/80">
+          <div>
+            <label className="block text-[11px] uppercase tracking-[0.2em] text-sec">
               Email ID *
             </label>
             <input
@@ -189,12 +158,12 @@ const Contact = () => {
               value={formData.email}
               onChange={handleChange}
               required
-              className="mt-1 px-4 py-3 w-full border border-sec/30 rounded-xl outline-none focus:border-sec/80 tracking-wide lg:text-lg text-base font-medium"
+              className="mt-3 w-full border-0 border-b border-[var(--line)] bg-transparent py-3 text-lg outline-none focus:border-primary"
             />
-          </motion.div>
+          </div>
 
-          <motion.div variants={fadeInUp}>
-            <label className="block lg:text-lg text-sm font-light text-sec/80">
+          <div>
+            <label className="block text-[11px] uppercase tracking-[0.2em] text-sec">
               Message *
             </label>
             <textarea
@@ -203,49 +172,44 @@ const Contact = () => {
               value={formData.message}
               onChange={handleChange}
               required
-              className="mt-1 p-4 w-full border border-sec/50 focus:border-sec/80 rounded-xl resize-none outline-none"
+              className="mt-3 w-full resize-none border-0 border-b border-[var(--line)] bg-transparent py-3 text-lg outline-none focus:border-primary"
             />
-          </motion.div>
+          </div>
 
-          <motion.button
+          <button
             type="submit"
-            className="bg-dark/90 text-light px-5 py-4 rounded-xl hover:bg-dark transition w-full flex items-center justify-center gap-2 cursor-pointer disabled:bg-sec/50"
+            className="inline-flex items-center rounded-full bg-dark px-7 py-3 text-sm uppercase tracking-[0.16em] text-page cursor-pointer disabled:opacity-50"
             disabled={isSending}
-            variants={fadeInUp}
           >
-            <TbMessage className="text-xl" />
             {isSending ? "Sending..." : "Send Message"}
-          </motion.button>
+          </button>
 
-          {error && (
-            <motion.p className="text-red-500 text-sm" variants={fadeInUp}>
-              {error}
-            </motion.p>
-          )}
+          {error && <p className="text-sm text-red-500">{error}</p>}
+          <p className="text-sm text-sec">
+            I typically respond within 24–48 hours. If it&apos;s urgent, mention
+            that in the message.
+          </p>
         </motion.form>
-      </motion.div>
+      </div>
 
-      {/* Success Modal */}
       {isSubmitted && (
         <motion.div
-          className="fixed inset-0 z-50 bg-dark/30 backdrop-blur-sm bg-opacity-40 flex items-center justify-center p-12"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-dark/30 p-12 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
         >
           <motion.div
-            className="bg-light rounded-2xl p-8  flex flex-col items-center animate-fadeIn relative overflow-hidden"
+            className="relative flex flex-col items-center overflow-hidden bg-light p-8 animate-fadeIn"
             ref={modalRef}
-            initial={{ scale: 0.8, opacity: 0 }}
+            initial={{ scale: 0.96, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
           >
             <div className="checkmark-container mb-4">
               <div className="checkmark draw"></div>
             </div>
-            <h2 className="text-xl font-semibold text-primary mb-2">
-              Message Sent!
-            </h2>
-            <p className="text-sec text-sm text-center font-light">
+            <h2 className="font-display mb-2 text-3xl">Message Sent</h2>
+            <p className="text-center text-sm text-sec">
               Thanks for reaching out. I’ll get back to you soon.
             </p>
             <ShrinkingBar duration={3} />
