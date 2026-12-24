@@ -124,6 +124,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
                 alt={product.name}
                 width={1200}
                 height={800}
+                sizes="100vw"
                 style={{
                   transform: `scale(${zoom / (isMobile ? 8 : 5)}) translate(${translate.x}px, ${translate.y}px)`,
                   transition: isDragging
@@ -164,7 +165,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => {
                 onClick={() => product.image && setIsModalOpen(true)}
                 src={product.smallImage || ""}
                 alt={product.name}
-                loading="lazy"
+                sizes="(max-width: 1023px) 100vw, 560px"
+                loading={index < 2 ? "eager" : "lazy"}
                 className="w-full hover:scale-110 cursor-zoom-in transition-all duration-300 ease-in-out aspect-video object-fill object-center"
               />
             ) : (

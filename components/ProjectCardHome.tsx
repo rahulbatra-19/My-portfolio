@@ -2,8 +2,6 @@
 import { useState, useEffect, useRef } from "react";
 
 import { TbArrowElbowRight, TbCode } from "react-icons/tb";
-import { motion } from "framer-motion";
-import { fadeInUp } from "@/components/Animation/CardAnimations";
 import { useIsMobile } from "@/components/Hooks/useIsMobile";
 import Image from "next/image";
 import { Product } from "@/constants/workExperience";
@@ -53,19 +51,18 @@ const ProjectCardHome = ({ project, index }: ProjectCardProps) => {
   }, [showOverlay, isMobile]);
 
   return (
-    <motion.div
+    <div
       ref={cardRef}
       key={index}
       className="aspect-[3/2] border-2 border-lite bg-lite rounded-xl overflow-hidden relative group"
-      variants={fadeInUp}
       onClick={handleToggle}
     >
       <Image
         src={project.image || ""}
         alt={project.name}
         fill={true}
+        sizes="(max-width: 767px) 92vw, (max-width: 1279px) 46vw, 400px"
         className="w-full hover:scale-110 cursor-pointer transition-all duration-300 ease-in-out aspect-[1.4] object-cover object-center"
-        fetchPriority="high"
       />
 
       {/* Title Overlay at Top */}
@@ -121,7 +118,7 @@ const ProjectCardHome = ({ project, index }: ProjectCardProps) => {
           </button>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

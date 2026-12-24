@@ -3,20 +3,13 @@ import {
   TbCopy,
   TbCopyCheckFilled,
   TbDownload,
-  TbMail,
   TbPointFilled,
 } from "react-icons/tb";
-import { motion } from "framer-motion";
 import socialLinks from "../constants/socialConsts";
 import AnimatedButton from "@/components/UI/AnimatedButton";
 import { products, workExperience } from "@/constants/workExperience";
-import {
-  containerVariant,
-  fadeInLeft,
-  fadeInUp,
-} from "@/components/Animation/CardAnimations";
 import { topTools } from "@/constants/aboutConsts";
-import mypicture from "@/assets/MyPicture.png";
+import mypicture from "@/assets/MyPicture.jpg";
 import { projects } from "@/constants/projectsList";
 import ProjectCardHome from "@/components/ProjectCardHome";
 import Image from "next/image";
@@ -31,15 +24,7 @@ const MotionCard = ({
   children: React.ReactNode;
   className?: string;
 }) => (
-  <motion.div
-    className={`bg-light p-6 rounded-3xl ${className}`}
-    variants={containerVariant}
-    initial="hidden"
-    whileInView="show"
-    viewport={{ once: true, amount: 0.1 }}
-  >
-    {children}
-  </motion.div>
+  <div className={`bg-light p-6 rounded-3xl ${className}`}>{children}</div>
 );
 
 const SectionHeading = ({ title }: { title: string }) => (
@@ -61,25 +46,25 @@ const Home = () => {
     <div className="grid xl:grid-cols-3 lg:grid-cols-2 md:grid-cols-2 grid-cols-1 gap-4">
       {/* Profile Card */}
       <MotionCard className="row-span-2">
-        <div className="flex items-center justify-center rounded-xl bg-lite aspect-square overflow-hidden">
+        <div className="relative flex items-center justify-center rounded-xl bg-lite aspect-square overflow-hidden">
           <Image
             src={mypicture}
             alt="Rahul Batra, AI + Full Stack Engineer"
-            className="w-full h-full object-cover"
+            fill
+            sizes="(max-width: 767px) 92vw, (max-width: 1279px) 46vw, 400px"
+            className="object-cover"
+            loading="eager"
+            fetchPriority="high"
+            placeholder="blur"
           />
         </div>
         <div className="my-4">
-          <motion.h1 variants={fadeInUp} className="text-3xl font-bold">
-            Rahul Batra
-          </motion.h1>
-          <motion.p
-            variants={fadeInUp}
-            className="text-sec text-base font-light leading-5 mt-1"
-          >
+          <h1 className="text-3xl font-bold">Rahul Batra</h1>
+          <p className="text-sec text-base font-light leading-5 mt-1">
             AI + Full Stack Engineer with 3+ years of experience building
             production SaaS, LLM-powered features, RAG workflows, and mobile
             applications.
-          </motion.p>
+          </p>
         </div>
         <div className="flex gap-2 w-full">
           <button
@@ -104,15 +89,14 @@ const Home = () => {
 
         <div className="flex gap-2 mt-2">
           {socialLinks.map(({ link, icon: Icon }) => (
-            <motion.a
-              variants={fadeInLeft}
+            <a
               key={link}
               href={link}
               target="_blank"
               className="bg-lite rounded-lg p-3 flex items-center justify-center"
             >
               <Icon size={24} className="text-dark" />
-            </motion.a>
+            </a>
           ))}
         </div>
       </MotionCard>
@@ -120,13 +104,9 @@ const Home = () => {
       {/* Work Experience */}
       <MotionCard>
         <SectionHeading title="Work Experience" />
-        <motion.div variants={containerVariant} className="mt-4">
+        <div className="mt-4">
           {workExperience.slice(0, 2).map((exp, index) => (
-            <motion.div
-              key={index}
-              className="flex gap-4 mt-4"
-              variants={fadeInUp}
-            >
+            <div key={index} className="flex gap-4 mt-4">
               <div className="flex flex-col items-center">
                 <div className="border-3 border-lite rounded-full">
                   <TbPointFilled className="text-primary text-lg" />
@@ -148,22 +128,19 @@ const Home = () => {
                   ))}
                 </ul>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </MotionCard>
 
       {/* Recent Projects */}
       <MotionCard className="row-span-2">
         <SectionHeading title="Recent Products" />
-        <motion.div
-          variants={containerVariant}
-          className="mt-4 flex flex-col gap-4"
-        >
+        <div className="mt-4 flex flex-col gap-4">
           {allProducts.slice(0, 2).map((project, idx) => (
             <ProjectCardHome project={project} index={idx} key={idx} />
           ))}
-        </motion.div>
+        </div>
         <AnimatedButton
           buttonText="All Products"
           onClick={() => router.push("/products")}
@@ -173,17 +150,11 @@ const Home = () => {
       {/* Skills */}
       <MotionCard>
         <SectionHeading title="Tools & Technologies" />
-        <motion.div
-          variants={containerVariant}
-          initial="hidden"
-          animate="show"
-          className="grid grid-cols-4 gap-3 mt-4 w-full"
-        >
+        <div className="grid grid-cols-4 gap-3 mt-4 w-full">
           {topTools.map((tool) => (
-            <motion.div
+            <div
               key={tool.name}
               className="bg-lite rounded-xl flex items-center justify-center aspect-square"
-              variants={fadeInUp}
             >
               <Image
                 src={tool.image}
@@ -191,10 +162,11 @@ const Home = () => {
                 className="w-full h-full"
                 width={100}
                 height={100}
+                sizes="80px"
               />
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
         <AnimatedButton
           buttonText="All Skills"
           onClick={() => router.push("/about")}

@@ -12,7 +12,7 @@ import AnimatedParagraph from "@/components/Animation/AnimationParagragh";
 import { skillsData } from "@/constants/aboutConsts";
 import { openOrDownloadCv } from "@/lib/openCv";
 import { TbDownload } from "react-icons/tb";
-import mypicture from "@/assets/MyPicture.png";
+import mypicture from "@/assets/MyPicture.jpg";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 
@@ -26,18 +26,17 @@ const About = () => {
 
         <motion.div className="grid lg:grid-cols-3 grid-cols-1 gap-6">
           {/* Left Column - Image & Socials */}
-          <motion.div
-            className="col-span-1"
-            initial="hidden"
-            animate="show"
-            variants={containerVariant}
-          >
-            <div className="aspect-square bg-lite/50 rounded-full overflow-hidden flex justify-center items-center">
+          <div className="col-span-1">
+            <div className="relative aspect-square bg-lite/50 rounded-full overflow-hidden flex justify-center items-center">
               <Image
                 src={mypicture}
                 alt="Rahul Batra, AI + Full Stack Engineer"
+                fill
+                sizes="(max-width: 1023px) 90vw, 360px"
+                loading="eager"
                 fetchPriority="high"
-                className="w-full h-full rounded-full object-cover"
+                placeholder="blur"
+                className="rounded-full object-cover object-[center_35%]"
               />
             </div>
             <div className="flex justify-center items-center gap-2 mt-4 mb-4">
@@ -53,7 +52,7 @@ const About = () => {
                 </motion.a>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column - Details */}
           <motion.div
@@ -203,8 +202,11 @@ const About = () => {
                         <Image
                           src={skill.image}
                           alt={skill.name}
+                          width={56}
+                          height={56}
+                          sizes="56px"
                           loading="lazy"
-                          className="object-contain h-14"
+                          className="object-contain h-14 w-14"
                         />
                       ) : (
                         <span className="text-primary font-semibold text-[10px] md:text-xs text-center leading-tight">

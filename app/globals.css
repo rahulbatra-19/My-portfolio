@@ -29,38 +29,6 @@ body {
 
 @import "tailwindcss";
 
-@font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("../assets/fonts/BricolageGrotesque-Light.ttf") format("truetype");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("../assets/fonts/BricolageGrotesque-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("../assets/fonts/BricolageGrotesque-Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("../assets/fonts/BricolageGrotesque-Bold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 @theme {
   --color-primary: #4870ff;
   --color-sec: #576076;
@@ -92,11 +60,7 @@ body {
 }
 
 * {
-  font-family: "Bricolage Grotesque", sans-serif;
-  /* border: 1px solid red;
-  :hover {
-    box-shadow: 2px 2px 5px 2px #000;
-  } */
+  font-family: var(--font-bricolage), sans-serif;
 }
 
 body {
